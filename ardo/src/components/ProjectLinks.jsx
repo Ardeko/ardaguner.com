@@ -9,13 +9,14 @@ import Icon from "./Icon";
    kaynak kodu. Ziyaretçinin ilk göreceği şey en doğrudan eylem olmalı.
 ------------------------------------------------------------------- */
 
-const SIRA = ["play", "live", "appStore", "googlePlay", "itch", "download", "github"];
+const SIRA = ["play", "live", "promo", "appStore", "googlePlay", "itch", "download", "github"];
 
 // Mağaza linkleri genel bir indirme oku yerine mağazanın kendi
 // logosunu taşıyor — ziyaretçi nereye gideceğini okumadan görüyor.
 const IKON = {
   play: "play",
   live: "rocket",
+  promo: "globe",
   appStore: "apple",
   googlePlay: "googleplay",
   itch: "itch",
@@ -48,7 +49,7 @@ function ProjectLinks({ project, labels, restrictedText, compact = false }) {
             key={k}
             href={href}
             className={`project-link ${
-              i === 0 || k === "googlePlay" || k === "download" ? "is-primary" : ""
+              i === 0 || k === "googlePlay" || k === "download" || k === "promo" ? "is-primary" : ""
             }`}
             {...(dis ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >

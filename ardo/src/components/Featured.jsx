@@ -66,7 +66,7 @@ function Featured({ strings }) {
                 key={p.id}
                 delay={(i % 3) * 70}
                 className={`bento-card spot span-${aciklik(i, isler.length)}`}
-                style={p.accent ? { "--card-accent": p.accent } : undefined}
+                style={p.accent ? { "--card-accent": p.accent, ...(p.accent2 && { "--card-accent-2": p.accent2 }) } : undefined}
               >
                 <div className={`bento-media${p.artwork ? " is-artwork" : ""}`}>
                   {p.image ? (

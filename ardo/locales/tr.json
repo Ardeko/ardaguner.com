@@ -14,7 +14,7 @@
     "subtitle": "Web uygulamaları ve bağımsız oyunlar geliştiriyorum.",
     "tipTitle": "Yazılım İpucu",
     "aboutButton": "Hakkımda Daha Fazla",
-    "revoButton": "💬 REVO ile Sohbet Et",
+    "ardioButton": "💬 Ardio ile Sohbet Et",
     "stats": {
       "projects": "proje",
       "live": "yayında",
@@ -105,6 +105,7 @@
     "link": {
       "github": "Kaynak kodu",
       "live": "Canlı",
+      "promo": "Tanıtım",
       "play": "Oyna",
       "download": "İndir",
       "appStore": "App Store",
@@ -145,9 +146,9 @@
       "title": "Stok Ekstresi Web Uygulaması",
       "desc": "MSSQL veritabanı ile çalışan, filtrelenebilir ASP.NET Core MVC tabanlı stok takibi uygulaması."
     },
-    "revo": {
-      "title": "REVO",
-      "desc": "SignalR ve WebRTC ile geliştirilen, tarayıcı üzerinden sesli ve yazılı iletişim uygulaması. Uçtan uca şifreli ve düşük gecikmeli; gürültü engelleme, ekran paylaşımı ve kişi başı ses kontrolü hazır gelir."
+    "ardio": {
+      "title": "Ardio",
+      "desc": "SignalR ve WebRTC ile geliştirilen sesli ve yazılı sohbet uygulaması: stüdyo kalitesinde Opus ses, RNNoise ve DeepFilterNet3 gürültü engelleme, kamera ve ekran paylaşımı. Hesap gerekmez. Web ve Windows."
     },
     "nebula": {
       "title": "Nebula — Balon Patlatma",

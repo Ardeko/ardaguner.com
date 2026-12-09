@@ -1750,7 +1750,8 @@
   border-color: color-mix(in srgb, var(--card-accent) 30%, var(--stroke));
   box-shadow:
     0 40px 90px -50px color-mix(in srgb, var(--card-accent) 70%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--card-accent) 16%, transparent);
+    0 0 0 1px color-mix(in srgb, var(--card-accent) 16%, transparent),
+    -30px 50px 90px -60px color-mix(in srgb, var(--card-accent-2, var(--card-accent)) 55%, transparent);
 }
 
 .bento-card.spot::after {
