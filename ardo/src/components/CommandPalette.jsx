@@ -213,7 +213,7 @@ function CommandPalette({ open, onClose, language, setLanguage, strings }) {
         break;
       case "cv":
         onClose();
-        window.open(language === "tr" ? "/files/arda-guner-2026-tr.pdf" : "/files/arda-guner-2026-en.pdf", "_blank", "noopener");
+        window.open(language === "tr" ? "/files/arda-guner-ozgecmis-tr.pdf" : "/files/arda-guner-resume-en.pdf", "_blank", "noopener");
         break;
       case "dis":
         onClose();

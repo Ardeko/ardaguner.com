@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="Arda Güner">
+  <title>Arda Güner</title>
+  <!--
+    Özgeçmiş şablonu (A4, 2 sayfa). İçerik content.js'te; bu dosya yalnız
+    düzen ve tipografi. PDF üretimi: `node assets-src/cv/build.mjs`
+    (Vite sunucusunu açıp headless Chrome ile public/files altına basar).
+
+    Önizleme: `npm run dev` → /assets-src/cv/resume.html (TR), ?en (EN).
+
+    Tasarım notları
+    - Kimlik sitedekiyle aynı: italik Instrument Serif başlık + Inter gövde,
+      tek aksan (sitedeki #89aacc; açık zeminde koyusu #2c5d8a).
+    - DOM sırası okuma sırasıdır: başlık → sayılar → deneyim → yan sütun
+      → projeler. ATS'ler ve ekran okuyucular metni bu sırayla alıyor;
+      yan sütun görselde sağda ama kaynakta deneyimden sonra.
+    - Sayfalar sabit boyutlu (.page). Taşma sessizce üst üste biner; bu
+      yüzden alttaki script her sayfanın kalan boşluğunu <html data-slack>
+      içine yazıyor ve build.mjs negatifse hata veriyor.
+  -->
+  <style>
+    @page { size: A4; margin: 0; }
+
+    :root {
+      --ink: #121922;
+      --body: #2b3641;
+      --muted: #5d6b78;
+      --faint: #8593a0;
+      --line: #d5dce3;
+      --tint: #f2f4f7;
+      --accent: #2c5d8a;
+      --accent-soft: #89aacc;
+      --dark: #07090c;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Inter Variable', system-ui, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font: 400 8.5pt/1.44 var(--sans);
+      color: var(--body);
+      background: #25282d;
+      font-feature-settings: 'cv11', 'ss03';
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    b { font-weight: 620; color: var(--ink); }
+    ul { list-style: none; }
+    .nb { white-space: nowrap; }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      margin: 8mm auto;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .45);
+      break-after: page;
+    }
+    .page:last-child { break-after: auto; }
+
+    @media print {
+      body { background: none; }
+      .page { margin: 0; box-shadow: none; }
+    }
+
+    /* --- Başlık bandı ------------------------------------------------ */
+
+    .mast {
+      position: relative;
+      color: #f5f5f4;
+      background:
+        radial-gradient(95mm 70mm at 88% -18%, rgba(137, 170, 204, .42), transparent 70%),
+        radial-gradient(120mm 60mm at 4% 135%, rgba(137, 170, 204, .16), transparent 70%),
+        var(--dark);
+      padding: 9.2mm 14mm 8mm;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      column-gap: 6.5mm;
+      align-items: end;
+    }
+
+    .photo {
+      width: 23.5mm;
+      height: 28mm;
+      object-fit: cover;
+      object-position: 50% 22%;
+      border-radius: 2.6mm;
+      border: .6pt solid rgba(255, 255, 255, .22);
+      display: block;
+    }
+
+    h1 {
+      font: italic 400 58pt/.9 var(--serif);
+      letter-spacing: -.028em;
+      color: #fff;
+      margin-left: -.6mm;
+    }
+
+    .role {
+      margin-top: 4.2mm;
+      display: flex;
+      align-items: baseline;
+      gap: 3.2mm;
+      font-size: 10.6pt;
+      font-weight: 560;
+      color: #fff;
+    }
+    .role ul {
+      display: flex;
+      gap: 1.9mm;
+      font-size: 7.3pt;
+      font-weight: 450;
+      color: rgba(245, 245, 244, .7);
+    }
+    .role li::before { content: '/'; margin-right: 1.9mm; color: var(--accent-soft); }
+
+    .contact {
+      display: grid;
+      row-gap: 1.05mm;
+      font-size: 7.9pt;
+      color: rgba(245, 245, 244, .9);
+      padding-bottom: .4mm;
+    }
+    .contact li { display: flex; align-items: center; gap: 2.3mm; }
+    .contact svg {
+      width: 3.1mm; height: 3.1mm; flex: none;
+      fill: none; stroke: var(--accent-soft); stroke-width: 1.7;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* --- Sayı şeridi --------------------------------------------------- */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      justify-content: space-between;
+      background: #0f141a;
+      color: #f5f5f4;
+      padding: 3.2mm 14mm 3.4mm;
+      border-top: .5pt solid rgba(255, 255, 255, .1);
+    }
+    .stats li {
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+      padding: 0 4mm;
+      border-left: .5pt solid rgba(255, 255, 255, .14);
+    }
+    .stats li:first-child { padding-left: 0; border-left: 0; }
+    .stats li:last-child { padding-right: 0; }
+    .stats strong {
+      font: italic 400 23.5pt/1 var(--serif);
+      color: #fff;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+    .stats strong small { font-size: 13pt; margin-left: .5mm; color: var(--accent-soft); }
+    .stats span {
+      font-size: 7pt;
+      line-height: 1.32;
+      max-width: 28mm;
+      color: rgba(245, 245, 244, .72);
+    }
+
+    /* --- Gövde: ana sütun + yan sütun ------------------------------- */
+
+    .cols {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 56mm;
+      min-height: 0;
+    }
+    .main { padding: 6.2mm 8.5mm 0 14mm; }
+    .rail { background: var(--tint); padding: 6.6mm 11mm 0 7.5mm; }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+      font: italic 400 17.5pt/1 var(--serif);
+      letter-spacing: -.012em;
+      color: var(--ink);
+      margin-bottom: 3mm;
+    }
+    h2::after { content: ''; flex: 1; height: .5pt; background: var(--line); margin-top: 1.2mm; }
+    .rail h2 { font-size: 14.5pt; margin-bottom: 2.8mm; }
+    .rail h2::after { background: #c9d2db; }
+    section + section { margin-top: 5.4mm; }
+    .rail section + section { margin-top: 5mm; }
+
+    .profile p { font-size: 9pt; line-height: 1.52; color: var(--body); }
+
+    /* Deneyim: solda ince zaman çizgisi. */
+    .jobs { position: relative; }
+    .job {
+      position: relative;
+      padding: 0 0 3.3mm 5.6mm;
+      border-left: .6pt solid var(--line);
+      margin-left: 1.1mm;
+      break-inside: avoid;
+    }
+    .job:last-child { padding-bottom: 0; }
+    .job::before {
+      content: '';
+      position: absolute;
+      left: -1.25mm; top: .95mm;
+      width: 2.1mm; height: 2.1mm;
+      border-radius: 50%;
+      background: #fff;
+      border: .9pt solid var(--accent);
+    }
+    .job.now::before { background: var(--accent); }
+    .job header { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+    .job h3 { font: 640 9.9pt/1.3 var(--sans); color: var(--ink); letter-spacing: -.005em; }
+    .job time {
+      font-size: 7.3pt;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .02em;
+    }
+    .job .title { font-size: 8.6pt; font-weight: 540; color: var(--accent); margin-top: .2mm; }
+    .job .note { margin-top: 1.1mm; color: var(--muted); }
+    .job ul { margin-top: 1.4mm; display: grid; row-gap: .8mm; }
+    .job li { position: relative; padding-left: 3.4mm; }
+    .job li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: .62em;
+      width: 1.5mm; height: .55pt;
+      background: var(--faint);
+    }
+
+    /* Yan sütun. */
+    .skill + .skill { margin-top: 2.4mm; }
+    .label {
+      font-size: 6.5pt;
+      font-weight: 640;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .6mm;
+    }
+    .rail p { font-size: 8.2pt; line-height: 1.45; }
+    .rail strong { display: block; font-weight: 640; font-size: 9pt; color: var(--ink); }
+    .rail .sub { color: var(--muted); font-size: 7.6pt; font-variant-numeric: tabular-nums; }
+    .pairs { display: grid; row-gap: 1.1mm; }
+    .pairs li { display: flex; justify-content: space-between; align-items: baseline; font-size: 8.4pt; }
+    .pairs b { font-weight: 600; }
+    .pairs span { color: var(--muted); font-size: 7.6pt; }
+
+    /* Sayfa altı. */
+    .foot {
+      position: absolute;
+      left: 14mm; right: 14mm; bottom: 6.2mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 6.6pt;
+      letter-spacing: .08em;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+    .page-1 .foot { right: calc(56mm + 8.5mm); }
+
+    /* --- Sayfa 2: projeler ------------------------------------------ */
+
+    .p2 { flex: 1; padding: 9mm 14mm 0; min-height: 0; }
+    .runhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 2.6mm;
+      border-bottom: 1.1pt solid var(--ink);
+      margin-bottom: 5mm;
+    }
+    .runhead b { font: italic 400 15pt/1 var(--serif); color: var(--ink); }
+    .runhead span {
+      font-size: 6.6pt; font-weight: 560; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    .group + .group { margin-top: 4.8mm; }
+    .group > .label {
+      display: flex; align-items: center; gap: 3mm;
+      font-size: 6.8pt; margin-bottom: 2.6mm;
+    }
+    .group > .label::after { content: ''; flex: 1; height: .5pt; background: var(--line); }
+
+    .cards { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; row-gap: 3.7mm; }
+    .card { break-inside: avoid; }
+    .card header { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+    .card h3 { font: italic 400 13.6pt/1.12 var(--serif); color: var(--ink); letter-spacing: -.008em; }
+    .card .meta {
+      display: flex; align-items: center; gap: 1.5mm;
+      font-size: 6.6pt; font-weight: 520; letter-spacing: .04em;
+      color: var(--muted); white-space: nowrap;
+    }
+    .dot { width: 1.5mm; height: 1.5mm; border-radius: 50%; background: var(--faint); flex: none; }
+    .dot.live { background: #1f9d57; }
+    .dot.wip { background: #d99a1c; }
+    .dot.source { background: var(--accent); }
+    .card p { margin-top: 1.15mm; font-size: 8.2pt; line-height: 1.44; }
+    .card footer {
+      margin-top: 1.3mm;
+      display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 3mm;
+      font-size: 6.9pt;
+    }
+    .card .tech { color: var(--muted); font-weight: 500; letter-spacing: .015em; }
+    .card footer a {
+      color: var(--accent); font-weight: 560;
+      border-bottom: .5pt solid rgba(44, 93, 138, .4);
+    }
+
+    /* Üç sütunlu grup ve dar başlıklar: künye başlığın altına iner. */
+    .cards.three { grid-template-columns: 1fr 1fr 1fr; column-gap: 7mm; }
+    .cards.three .card header, .card.stack header { flex-direction: column; align-items: flex-start; gap: .9mm; }
+
+    /* Öne çıkan kart: tam genişlik, sağda vaka çalışmasının ölçümleri. */
+    .card.wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      column-gap: 7mm;
+      align-items: center;
+      background: var(--tint);
+      border-left: 1.6pt solid var(--accent);
+      padding: 3.4mm 5.5mm 3.6mm 5mm;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(3, auto); column-gap: 4.5mm; }
+    .metrics li { width: 17.5mm; }
+    .metrics strong {
+      display: block;
+      font: italic 400 19pt/1 var(--serif);
+      color: var(--ink);
+      white-space: nowrap;
+      padding-bottom: 1.2mm;
+      margin-bottom: 1.2mm;
+      border-bottom: .5pt solid #c3ccd6;
+    }
+    .metrics span { display: block; font-size: 6.6pt; line-height: 1.3; color: var(--muted); }
+
+    .outro {
+      position: relative;
+      margin-top: auto;
+      color: #f5f5f4;
+      background:
+        radial-gradient(90mm 50mm at 92% 130%, rgba(137, 170, 204, .36), transparent 70%),
+        var(--dark);
+      padding: 6.4mm 14mm 9.6mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10mm;
+    }
+    .outro b { display: block; font: italic 400 17pt/1.1 var(--serif); color: #fff; }
+    .outro p { font-size: 8pt; color: rgba(245, 245, 244, .74); margin-top: 1mm; }
+    .outro ul { display: flex; gap: 6mm; font-size: 8.4pt; font-weight: 540; white-space: nowrap; }
+    .outro a { border-bottom: .6pt solid var(--accent-soft); padding-bottom: .4mm; }
+    .page-2 .foot { color: rgba(245, 245, 244, .5); bottom: 3.6mm; }
+  </style>
+</head>
+<body>
+  <script type="module">
+    import '@fontsource-variable/inter'
+    import '@fontsource/instrument-serif/latin-400-italic.css'
+    import '@fontsource/instrument-serif/latin-ext-400-italic.css'
+    import { CV, LINKS } from './content.js'
+
+    const c = new URLSearchParams(location.search).has('en') ? CV.en : CV.tr
+    document.documentElement.lang = c.lang
+    document.title = c.docTitle
+
+    const ICONS = {
+      loc: '<path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/>',
+      tel: '<path d="M6.6 3h2.9l1.4 4-2 1.4a12 12 0 0 0 6.7 6.7l1.4-2 4 1.4v2.9A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3z"/>',
+      mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
+      web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+      gh: '<path d="M9 19c-4 1.4-4-2-6-2.5m12 5v-3.4c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 3.4 5.4 3.7 5.4 3.7a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 10.1c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21.5"/>',
+      in: '<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 10.5V17M8 7.2v.1M12 17v-3.5a2.3 2.3 0 0 1 4.6 0V17M12 10.5V17"/>',
+    }
+    const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`
+    const link = (text, href) => (href ? `<a href="${href}">${text}</a>` : text)
+
+    const job = (j) => `
+      <article class="job${j.now ? ' now' : ''}">
+        <header><h3>${j.org}</h3><time>${j.date}</time></header>
+        <p class="title">${j.role}</p>
+        ${j.note ? `<p class="note">${j.note}</p>` : ''}
+        ${j.bullets.length ? `<ul>${j.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>` : ''}
+      </article>`
+
+    const card = (p) => `
+      <article class="card${p.wide ? ' wide' : ''}${p.stack ? ' stack' : ''}">
+        <div>
+          <header><h3>${p.title}</h3><span class="meta"><i class="dot ${p.status}"></i>${p.meta}</span></header>
+          <p>${p.desc}</p>
+          <footer><span class="tech">${p.tech}</span>${p.links.map((l) => link(l.text, l.href)).join('')}</footer>
+        </div>
+        ${p.metrics ? `<ul class="metrics">${p.metrics.map((m) => `<li><strong>${m.n}</strong><span>${m.l}</span></li>`).join('')}</ul>` : ''}
+      </article>`
+
+    document.body.insertAdjacentHTML('afterbegin', `
+      <div class="page page-1">
+        <header class="mast">
+          <img class="photo" src="/portrait.jpg" alt="Arda Güner">
+          <div>
+            <h1>Arda Güner</h1>
+            <div class="role"><p>${c.role}</p><ul>${c.tagline.map((t) => `<li>${t}</li>`).join('')}</ul></div>
+          </div>
+          <ul class="contact">
+            ${c.contact.map((x) => `<li>${icon(x.k)}${link(x.text, x.href)}</li>`).join('')}
+          </ul>
+        </header>
+        <ul class="stats">
+          ${c.stats.map((s) => `<li><strong>${s.n}</strong><span>${s.l}</span></li>`).join('')}
+        </ul>
+        <div class="cols">
+          <main class="main">
+            <section class="profile"><h2>${c.h.profile}</h2><p>${c.profile}</p></section>
+            <section><h2>${c.h.experience}</h2><div class="jobs">${c.jobs.map(job).join('')}</div></section>
+          </main>
+          <aside class="rail">
+            <section><h2>${c.h.skills}</h2>
+              ${c.skills.map((s) => `<div class="skill"><p class="label">${s.label}</p><p>${s.items}</p></div>`).join('')}
+            </section>
+            <section><h2>${c.h.education}</h2>
+              ${c.education.map((e) => `<p><strong>${e.school}</strong>${e.degree}<br><span class="sub">${e.date}</span></p>`).join('')}
+            </section>
+            <section><h2>${c.h.languages}</h2>
+              <ul class="pairs">${c.languages.map((l) => `<li><b>${l.name}</b><span>${l.level}</span></li>`).join('')}</ul>
+            </section>
+            <section><h2>${c.h.certificates}</h2>
+              ${c.certificates.map((x) => `<p><strong>${x.issuer}</strong>${x.items.join('<br>')}</p>`).join('')}
+            </section>
+            <section><h2>${c.h.interests}</h2><p>${c.interests}</p></section>
+          </aside>
+        </div>
+        <p class="foot"><span>${c.footer} · ${c.updated}</span><span>1 / 2</span></p>
+      </div>
+
+      <div class="page page-2">
+        <div class="p2">
+          <p class="runhead"><b>Arda Güner</b><span>${c.role}</span></p>
+          <section>
+            <h2>${c.h.projects}</h2>
+            ${c.groups.map((g) => `
+              <div class="group">
+                <p class="label">${g.label}</p>
+                <div class="cards${g.cols === 3 ? ' three' : ''}">${g.items.map(card).join('')}</div>
+              </div>`).join('')}
+          </section>
+        </div>
+        <div class="outro">
+          <div><b>${c.outro.lead}</b><p>${c.outro.text}</p></div>
+          <ul>
+            <li><a href="${LINKS.site}">ardaguner.com</a></li>
+            <li><a href="${LINKS.github}">github.com/Ardeko</a></li>
+            <li><a href="${LINKS.mail}">ardaguner2000@gmail.com</a></li>
+          </ul>
+        </div>
+        <p class="foot"><span>${c.footer} · ${c.updated}</span><span>2 / 2</span></p>
+      </div>`)
+
+    /* Taşma ölçümü: her kabın içeriği kendi alt sınırına ne kadar uzak
+       (mm; negatif = taşıyor). build.mjs bu değeri okuyor. */
+    const mm = (px) => +(px * 25.4 / 96).toFixed(1)
+    const altBosluk = (kap, sinir, payMm) => {
+      const son = Math.max(...[...kap.children].map((k) => k.getBoundingClientRect().bottom))
+      return +(mm(sinir - son) - payMm).toFixed(1)
+    }
+    const foto = document.querySelector('.photo')
+    Promise.all([document.fonts.ready, foto.decode().catch(() => {})]).then(() => requestAnimationFrame(() => {
+      const q = (s) => document.querySelector(s)
+      const p1 = q('.page-1').getBoundingClientRect().bottom
+      document.documentElement.dataset.slack = JSON.stringify({
+        main: altBosluk(q('.main'), p1, 11),   // alt bilgi satırına yer
+        rail: altBosluk(q('.rail'), p1, 8),
+        page2: altBosluk(q('.p2 section'), q('.outro').getBoundingClientRect().top, 5),
+      })
+    }))
+  </script>
+</body>
+</html>

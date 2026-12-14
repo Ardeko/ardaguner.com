@@ -156,11 +156,11 @@ function Hero({ language, strings, roles, ready }) {
                 tıklama hedefi kaçıyordu). Hareket yerinde: ışık süpürüyor,
                 ikon bir tık aşağı iniyor — indirme jesti. */}
             <a
-              href={language === "tr" ? "/files/arda-guner-2026-tr.pdf" : "/files/arda-guner-2026-en.pdf"}
+              href={language === "tr" ? "/files/arda-guner-ozgecmis-tr.pdf" : "/files/arda-guner-resume-en.pdf"}
               className="btn btn-ghost btn-cv"
               target="_blank"
               rel="noopener noreferrer"
-              download={language === "tr" ? "arda-guner-cv-tr.pdf" : "arda-guner-cv-en.pdf"}
+              download={language === "tr" ? "Arda-Guner-Ozgecmis.pdf" : "Arda-Guner-Resume.pdf"}
             >
               <Icon name="download" size={16} />
               {strings.cv.downloadButton}
