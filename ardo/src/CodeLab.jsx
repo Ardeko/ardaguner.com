@@ -13,7 +13,7 @@ export default function CodeLab({ lang, strings }) {
   const L = useMemo(() => {
     const fallback = {
       tr: {
-        title: "⚡ Code Lab",
+        title: "Code Lab",
         subtitle: "Canlı JavaScript editörü — çıktıları aşağıda gör.",
         run: "Çalıştır",
         clear: "Temizle",
@@ -27,7 +27,7 @@ function sum(a,b){ return a+b }
 console.log("sum(2,5) =", sum(2,5));`
       },
       en: {
-        title: "⚡ Code Lab",
+        title: "Code Lab",
         subtitle: "Live JavaScript editor — see outputs below.",
         run: "Run",
         clear: "Clear",
@@ -53,7 +53,7 @@ console.log("sum(2,5) =", sum(2,5));`
 
   useEffect(() => {
     const onMsg = (e) => {
-      if (e.data?.type === "result") setOutput(e.data.payload);
+      if (e.source === iframeRef.current?.contentWindow && e.data?.type === "result") setOutput(String(e.data.payload));
     };
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
@@ -85,17 +85,17 @@ console.log("sum(2,5) =", sum(2,5));`
     }
   })();
 </script>`;
-    const blob = new Blob([html], { type: "text/html" });
-    iframe.src = URL.createObjectURL(blob);
+    iframe.srcdoc = html;
   };
 
   return (
     // Üst boşluk: başlık sabit üst çubuğun (ada) bandına sıkışıyordu.
     <div style={{maxWidth: 1200, margin: "7rem auto 4rem", padding: "0 var(--gutter)", position: "relative", zIndex: 1}}>
-      <h2 style={{color:"#ffdf6c", textShadow:"0 0 8px #ffdf6c"}}>{T.title}</h2>
+      <h1 className="display" style={{fontSize:"clamp(4rem, 7vw, 6rem)"}}>{T.title}</h1>
       <p style={{opacity:.9, marginBottom:12}}>{T.subtitle}</p>
 
       <Editor
+        loading={<span role="status">{currentLang === "tr" ? "Editör yükleniyor…" : "Loading editor…"}</span>}
         height="50vh"
         defaultLanguage="javascript"
         value={code}
@@ -111,17 +111,17 @@ console.log("sum(2,5) =", sum(2,5));`
       />
 
       <div style={{display:"flex", gap:12, marginTop:12}}>
-        <button onClick={runCode} className="revo-button">{T.run}</button>
-        <button onClick={()=>setOutput("")} className="pdf-button">{T.clear}</button>
+        <button onClick={runCode} className="btn btn-solid">{T.run}</button>
+        <button onClick={()=>setOutput("")} className="btn btn-ghost">{T.clear}</button>
       </div>
 
       <div style={{
         marginTop:16, padding:"12px 16px", borderRadius:12,
-        background:"rgba(30,30,55,0.8)", color:"#fff",
+        background:"var(--surface)", border:"1px solid var(--stroke-strong)", color:"#fff",
         boxShadow:"0 4px 20px rgba(0,0,0,0.25)"
       }}>
         <div style={{opacity:.8, marginBottom:8}}>{T.output}</div>
-        <pre style={{whiteSpace:"pre-wrap", margin:0}}>{output}</pre>
+        <pre role="status" style={{whiteSpace:"pre-wrap", overflowWrap:"anywhere", margin:0}}>{output}</pre>
       </div>
 
       <iframe ref={iframeRef} title="sandbox" sandbox="allow-scripts" style={{display:"none"}} />

@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import Reveal from "../Reveal";
 import ProjectLinks from "./ProjectLinks";
 import KineticTitle from "../motion/KineticTitle";
 import { lenisRef } from "../motion/lenis";
-import { hassasIsaretci } from "../motion/core";
+import { hassasIsaretci, azalt } from "../motion/core";
 import { CATEGORIES, groupByYear, chronological, PROJECTS } from "../data/projects";
 
 /* ------------------------------------------------------------------
    Çizelge — katalogdaki projelerin tamamı, yıla göre (v2: İsviçre dizini).
 
    Eski hâli her projeyi açıklama + etiketler + linklerle tam boy basıyordu;
-   24 proje yedi ekran kaydırma demekti ve göz yalnızca yılları
+   uzun listede göz yalnızca yılları
    tarayabiliyordu. Şimdi bir katalog dizini: her proje tek satır, katı bir
    ızgarada — numara · ad · kategori · platform · durum. Satıra tıklayınca
    açıklama, teknolojiler ve linkler satırın altında açılıyor ("Hepsini aç"
@@ -69,6 +70,7 @@ function Satir({ p, strings, acik, onToggle, onPreview }) {
 
       <div className="row-body" id={`tl-body-${p.id}`} ref={govde}>
         <div className="row-inner">
+          {acik && p.image && <img className="entry-preview" loading="lazy" src={p.image} alt="" />}
           <p className="lede entry-desc">{metin.desc}</p>
           <div className="entry-foot">
             {p.tech.length > 0 && (
@@ -87,13 +89,22 @@ function Satir({ p, strings, acik, onToggle, onPreview }) {
 }
 
 function Timeline({ strings, language }) {
+  const { hash, key } = useLocation();
+  const [query, setQuery] = useState("");
   const [filtre, setFiltre] = useState("all");
   const [aciklar, setAciklar] = useState(() => new Set());
   const L = strings.projectLabels;
   const J = strings.journey;
 
   const hepsi = chronological();
-  const suzulmus = filtre === "all" ? hepsi : hepsi.filter((p) => p.category === filtre);
+  const normalize = text => text.toLocaleLowerCase(language).replaceAll("ı", "i")
+    .normalize("NFD").replace(/\p{M}/gu, "");
+  const needle = normalize(query.trim());
+  const suzulmus = hepsi.filter(p => {
+    if (filtre !== "all" && p.category !== filtre) return false;
+    const { title, desc } = metniAl(strings, p.id);
+    return !needle || normalize([title, desc, p.platforms, ...p.tech, p.year].join(" ")).includes(needle);
+  });
   const yillar = groupByYear(suzulmus);
   const hepsiAcik = suzulmus.length > 0 && suzulmus.every((p) => aciklar.has(p.id));
 
@@ -139,22 +150,29 @@ function Timeline({ strings, language }) {
 
   /* --- Komut paletinden "bu projeye git" ----------------------------- */
   useEffect(() => {
+    let timer;
     const ac = (e) => {
       const id = e.detail;
       if (!PROJECTS.some((p) => p.id === id)) return;
       setFiltre("all");
+      setQuery("");
       setAciklar((onceki) => new Set(onceki).add(id));
-      window.setTimeout(() => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
         const el = document.getElementById(`tl-${id}`);
         if (!el) return;
         if (lenisRef.current) lenisRef.current.scrollTo(el, { offset: -140, duration: 1.4, force: true });
-        else el.scrollIntoView({ behavior: "smooth", block: "center" });
+        else el.scrollIntoView({ behavior: azalt() ? "instant" : "smooth", block: "center" });
         el.querySelector(".row-head")?.focus({ preventScroll: true });
       }, 80);
     };
     window.addEventListener("timeline:open", ac);
-    return () => window.removeEventListener("timeline:open", ac);
-  }, []);
+    if (hash.startsWith("#tl-")) ac({detail: hash.slice(4)});
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("timeline:open", ac);
+    };
+  }, [hash, key]);
 
   /* --- İmleci izleyen önizleme --------------------------------------- */
   const onizRef = useRef(null);
@@ -165,19 +183,19 @@ function Timeline({ strings, language }) {
   useEffect(() => {
     const kap = listeRef.current;
     const kutu = onizRef.current;
-    if (!kap || !kutu || !hassasIsaretci()) return undefined;
+    if (!kap || !kutu || !hassasIsaretci() || azalt()) return undefined;
     const d = onizDurum.current;
 
     const ciz = () => {
       d.x += (d.hx - d.x) * 0.16;
       d.y += (d.hy - d.y) * 0.16;
       kutu.style.transform = `translate3d(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px, 0)`;
-      if (d.acik || Math.abs(d.hx - d.x) > 0.5 || Math.abs(d.hy - d.y) > 0.5) d.raf = requestAnimationFrame(ciz);
+      if (Math.abs(d.hx - d.x) > 0.5 || Math.abs(d.hy - d.y) > 0.5) d.raf = requestAnimationFrame(ciz);
       else d.raf = 0;
     };
     const hareket = (e) => {
-      d.hx = e.clientX + 28;
-      d.hy = e.clientY - 90;
+      d.hx = Math.min(e.clientX + 28, window.innerWidth - kutu.offsetWidth - 12);
+      d.hy = Math.max(10, Math.min(e.clientY - 90, window.innerHeight - kutu.offsetHeight - 10));
       if (!d.raf) d.raf = requestAnimationFrame(ciz);
     };
     const cik = () => {
@@ -198,7 +216,7 @@ function Timeline({ strings, language }) {
   const onizle = useCallback((p) => {
     const kutu = onizRef.current;
     const img = onizImg.current;
-    if (!kutu || !img || !hassasIsaretci()) return;
+    if (!kutu || !img || !hassasIsaretci() || azalt()) return;
     if (!p.image) {
       kutu.classList.remove("is-on");
       onizDurum.current.acik = false;
@@ -227,6 +245,11 @@ function Timeline({ strings, language }) {
           </Reveal>
         </div>
 
+        <div className="timeline-search">
+          <input type="search" placeholder={J.search} aria-label={J.search}
+            value={query} onChange={e => setQuery(e.target.value)} />
+          <span role="status">{suzulmus.length} {J.results}</span>
+        </div>
         <Reveal className="tl-bar">
           <div className="filters" role="group" aria-label={J.filterLabel} ref={filtrelerRef}>
             <span className="filters-pill" ref={gostergeRef} aria-hidden="true" />
@@ -247,9 +270,9 @@ function Timeline({ strings, language }) {
 
         <div className="years" ref={listeRef}>
           {yillar.map((grup) => (
-            <div className="year" key={grup.year}>
+            <div className="year" key={grup.year || "archive"}>
               <h3 className="year-label display">
-                <span className="grad-text-dim">{grup.year}</span>
+                <span className="grad-text-dim">{grup.year || J.undated}</span>
                 <sup className="year-count">{String(grup.items.length).padStart(2, "0")}</sup>
               </h3>
               <ol className="rows">
@@ -261,7 +284,7 @@ function Timeline({ strings, language }) {
           ))}
         </div>
 
-        {suzulmus.length === 0 && <p className="lede">{language === "tr" ? "Bu kategoride proje yok." : "No projects in this category."}</p>}
+        {suzulmus.length === 0 && <p className="lede">{language === "tr" ? "Eşleşme bulunamadı." : "No matching projects."}</p>}
       </div>
 
       <div className="tl-preview" ref={onizRef} aria-hidden="true">

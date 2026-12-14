@@ -9,11 +9,12 @@ import Icon from "./Icon";
    kaynak kodu. Ziyaretçinin ilk göreceği şey en doğrudan eylem olmalı.
 ------------------------------------------------------------------- */
 
-const SIRA = ["play", "live", "promo", "appStore", "googlePlay", "itch", "download", "github"];
+const SIRA = ["study", "play", "live", "promo", "appStore", "googlePlay", "itch", "download", "github"];
 
 // Mağaza linkleri genel bir indirme oku yerine mağazanın kendi
 // logosunu taşıyor — ziyaretçi nereye gideceğini okumadan görüyor.
 const IKON = {
+  study: "external",
   play: "play",
   live: "rocket",
   promo: "globe",

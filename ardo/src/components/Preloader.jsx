@@ -13,10 +13,10 @@ import { useEffect, useRef, useState } from "react";
    ARKASINDA bitiyordu, ziyaretçi hiç görmüyordu.
 
    Sağ alttaki 000–100 sayacı yok (bilinçli olarak kaldırılmıştı);
-   ilerlemeyi tek başına çubuk anlatıyor. Sabit süre, en fazla ~1.7 sn.
+   ilerlemeyi tek başına çubuk anlatıyor. İlk ziyarette kısa bir giriş.
 ------------------------------------------------------------------- */
 
-const SURE = 1700;
+const SURE = 960;
 const KALKIS = 900;
 
 function Preloader({ words, onLift, onDone }) {
@@ -55,7 +55,7 @@ function Preloader({ words, onLift, onDone }) {
     };
 
     raf = requestAnimationFrame(tik);
-    const dondur = window.setInterval(() => setKelime((k) => (k + 1) % words.length), 560);
+    const dondur = window.setInterval(() => setKelime((k) => (k + 1) % words.length), 320);
 
     return () => {
       cancelAnimationFrame(raf);

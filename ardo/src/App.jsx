@@ -8,11 +8,13 @@ import en from "/locales/en.json";
 import { tips } from "./tips";
 
 import Particles from "./Particles";
-import { useKonamiCode, ConfettiBurst } from "./KonamiConfetti";
+import { useKonamiCode } from "./motion/useKonamiCode";
+import { ConfettiBurst } from "./KonamiConfetti";
 import StudioSpotlight from "./StudioSpotlight";
 
 import Backdrop from "./components/Backdrop";
 import Preloader from "./components/Preloader";
+import Metadata from "./components/Metadata";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Featured from "./components/Featured";
@@ -35,6 +37,7 @@ const CodeLab = lazy(() => import("./CodeLab"));
 const PrivacyPolicy = lazy(() => import("./PrivacyPolicy"));
 const AccountDeletion = lazy(() => import("./AccountDeletion"));
 const TermsOfUse = lazy(() => import("./TermsOfUse"));
+const Koncolos = lazy(() => import("./Koncolos"));
 const CaseStudy = lazy(() => import("./CaseStudy"));
 
 function SayfaBekle() {
@@ -62,13 +65,14 @@ const KOSUL_YOLU = "/torpidodan/kullanim-kosullari";
 function SkipLink({ label }) {
   const { pathname } = useLocation();
   const hedef =
+    pathname === "/case/koncolos" ? "#koncolos" :
     pathname === "/privacy-policy"
       ? "#privacy"
       : pathname === KOSUL_YOLU
         ? "#terms"
         : pathname === SILME_YOLU
         ? "#hesap-silme"
-        : "#about";
+        : pathname === "/" ? "#about" : pathname === "/case/apex-shift" ? "#case" : "#main-content";
   return (
     <a href={hedef} className="skip-link">
       {label}
@@ -101,9 +105,12 @@ function App() {
   // kullanıcılardan doğrudan açılıyor; iki saniyelik perde orada
   // yalnızca bilgiyi geciktirir.
   const [yukleniyor, setYukleniyor] = useState(
-    () => typeof window === "undefined" || window.location.pathname.replace(/\/$/, "") !== SILME_YOLU
+    () => window.location.pathname === "/" && !window.location.hash && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !window.sessionStorage.getItem("ag-intro")
   );
-  const bitir = useCallback(() => setYukleniyor(false), []);
+  const bitir = useCallback(() => {
+    window.sessionStorage.setItem("ag-intro", "1");
+    setYukleniyor(false);
+  }, []);
 
   // Hero'nun açılış koreografisi perde KALKARKEN başlıyor (perde tamamen
   // gidince değil); perde hiç yoksa hemen.
@@ -125,11 +132,12 @@ function App() {
 
   const roller =
     language === "tr"
-      ? ["yazılım mühendisi", "oyun geliştirici", "web geliştirici", "eğitmen"]
-      : ["software engineer", "game developer", "web developer", "instructor"];
+      ? ["Yazılım mühendisi", "Oyun geliştirici", "Web geliştirici"]
+      : ["Software engineer", "Game developer", "Web developer"];
 
   return (
-    <Router>
+    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <Metadata language={language} />
       <SmoothScroll />
 
       {yukleniyor && (
@@ -157,15 +165,6 @@ function App() {
           path="/"
           element={
             <main key={language} className="page">
-              {/* BÖLÜM SIRASI — bilinçli.
-                  Hero kim olduğunu söyler, About onu açar, ancak
-                  ondan sonra iş gösterilir. Eskiden ziyaretçi önce
-                  projelere çarpıyor, "bunları yapan kim" sorusunun
-                  cevabını sayfanın dibinde buluyordu.
-
-                  Öne çıkanlardan sonra çizelge geliyor (seçilmiş işlerden
-                  tüm kataloga), arşiv en sonda: derinleşmek isteyen
-                  oraya kadar iniyor. */}
               <Hero language={language} strings={strings} roles={roller} ready={sahne} />
               <About strings={strings} language={language} />
               <Featured strings={strings} />
@@ -178,6 +177,12 @@ function App() {
           }
         />
 
+        <Route path="/case/koncolos" element={
+          <Suspense fallback={<SayfaBekle />}>
+            <Koncolos language={language} />
+          </Suspense>
+        } />
+
         <Route
           path="/codelab"
           element={
@@ -189,7 +194,7 @@ function App() {
                 </div>
               }
             >
-              <CodeLab lang={language} strings={strings} />
+              <main className="page" id="main-content"><CodeLab lang={language} strings={strings} /></main>
             </Suspense>
           }
         />

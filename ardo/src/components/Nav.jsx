@@ -52,33 +52,27 @@ function DilAnahtari({ language, setLanguage }) {
   return (
     <div className={`language-switcher-v2 lang-${language}`}>
       <div className="switch-track">
-        <div
+        <button type="button"
           className={`lang-option-v2 turkish ${language === "tr" ? "active" : ""}`}
           onClick={() => setLanguage("tr")}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === "Enter" && setLanguage("tr")}
           aria-pressed={language === "tr"}
-          aria-label="Türkçe'ye geç"
+          aria-label="TR · Türkçeye geç"
         >
           <span className="crystal-flag tr-flag" />
           <span className="lang-text">TR</span>
-        </div>
+        </button>
 
         <div className="switch-handle" />
 
-        <div
+        <button type="button"
           className={`lang-option-v2 english ${language === "en" ? "active" : ""}`}
           onClick={() => setLanguage("en")}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === "Enter" && setLanguage("en")}
           aria-pressed={language === "en"}
-          aria-label="Switch to English"
+          aria-label="EN · Switch to English"
         >
           <span className="crystal-flag en-flag" />
           <span className="lang-text">EN</span>
-        </div>
+        </button>
       </div>
     </div>
   );
@@ -187,6 +181,7 @@ function Nav({ language, setLanguage, strings }) {
   const sayfaAdi = {
     "/privacy-policy": tr ? "Gizlilik" : "Privacy",
     "/codelab": "Code Lab",
+    "/case/koncolos": "Koncolos",
     "/case/apex-shift": tr ? "Vaka çalışması" : "Case study",
     "/torpidodan/hesap-silme": "Torpidodan",
     "/torpidodan/kullanim-kosullari": "Torpidodan",
@@ -224,7 +219,7 @@ function Nav({ language, setLanguage, strings }) {
     const tam = tamRef.current?.offsetWidth || 0;
     const yuva = yuvaRef.current?.offsetWidth || 0;
     const etiketW = etiketRef.current ? Math.ceil(etiketRef.current.getBoundingClientRect().width) : 0;
-    const kucuk = (kucukRef.current?.offsetWidth || 0) - yuva + etiketW;
+    const kucuk = (kucukRef.current?.offsetWidth || 0) - yuva + (etiketRef.current?.offsetParent ? etiketW : 0);
     const panelH = panelRef.current?.scrollHeight || 0;
     setOlcu({ tam, kucuk, etiket: etiketW, panel: panelH, ek });
   }, []);
@@ -350,6 +345,22 @@ function Nav({ language, setLanguage, strings }) {
     }
   }, [mod]);
 
+  // Kısa ekranlarda menünün sonuna gelince odağın görünmeyen sayfaya kaçmasını önle.
+  useEffect(() => {
+    if (!panel) return;
+    const menu = kucukRef.current.querySelector(".ic-menu");
+    const last = panelRef.current.querySelector(".sheet-foot a");
+    const first = logoRef.current;
+    function handleKey(e) {
+      if (e.key === "Escape") menu.focus();
+      if (e.key !== "Tab") return;
+      if (e.shiftKey && e.target === first) { e.preventDefault(); last.focus(); }
+      if (!e.shiftKey && e.target === last) { e.preventDefault(); first.focus(); }
+    }
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [panel]);
+
   const kapat = () => setPanel(false);
 
   // Panel genişliği CSS'teki .island-sheet genişliğiyle AYNI olmalı
@@ -373,7 +384,7 @@ function Nav({ language, setLanguage, strings }) {
       <div className="notch" style={adaStil} onPointerEnter={gir} onPointerLeave={birak}>
       <div className="island" ref={adaRef} onFocus={odakGir} onBlur={odakCik}>
         <div className="island-row" ref={satirRef}>
-          <Link to="/" className="island-logo" ref={logoRef} onClick={kapat} aria-label={tr ? "Arda Güner — anasayfa" : "Arda Güner — home"}>
+          <Link to="/" className="island-logo" ref={logoRef} onClick={() => { kapat(); if (ana) window.scrollTo({ top: 0 }); }} aria-label={tr ? "Arda Güner — anasayfa" : "Arda Güner — home"}>
             <svg className="island-ring" viewBox="0 0 44 44" aria-hidden="true">
               <circle cx="22" cy="22" r={HALKA_R} className="island-ring-track" />
               <circle
@@ -434,7 +445,7 @@ function Nav({ language, setLanguage, strings }) {
               </nav>
               <span className="nav-divider" aria-hidden="true" />
               <DilAnahtari language={language} setLanguage={setLanguage} />
-              <button type="button" className="cmd-chip" onClick={() => setPalet(true)} aria-label={strings.palette.open}>
+              <button type="button" className="cmd-chip" onClick={() => setPalet(true)} aria-label={strings.palette.open + " · " + kisayolMetni}>
                 <Icon name="search" size={14} />
                 <kbd>{kisayolMetni}</kbd>
               </button>
@@ -466,7 +477,7 @@ function Nav({ language, setLanguage, strings }) {
                 <DilAnahtari language={language} setLanguage={setLanguage} />
               </div>
 
-              <button type="button" className="cmd-chip ic-cmd" onClick={() => setPalet(true)} aria-label={strings.palette.open}>
+              <button type="button" className="cmd-chip ic-cmd" onClick={() => setPalet(true)} aria-label={strings.palette.open + " · " + kisayolMetni}>
                 <Icon name="search" size={14} />
                 <kbd>{kisayolMetni}</kbd>
               </button>
@@ -487,7 +498,7 @@ function Nav({ language, setLanguage, strings }) {
         </div>
 
         {/* --- Panel biçimi (dar ekran) --- */}
-        <div id="ada-panel" className="island-sheet" ref={panelRef} inert={mod === "sheet" ? undefined : ""}>
+        <div id="ada-panel" className="island-sheet" ref={panelRef} data-lenis-prevent inert={mod === "sheet" ? undefined : ""}>
           <nav aria-label={strings.nav.home}>
             {linkler.map((l, i) => (
               <a

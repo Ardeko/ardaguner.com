@@ -280,7 +280,7 @@ function AuroraField({ pointer, onFail }) {
 
     let raf = 0;
     let son = -Infinity;
-    const aralik = 1000 / FPS;
+    const aralik = 1000 / (window.matchMedia("(pointer: coarse)").matches ? 18 : FPS);
     const bas = performance.now();
     const dongu = (simdi) => {
       if (kayip) return;

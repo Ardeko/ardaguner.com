@@ -81,7 +81,7 @@ function startEngine(){
     engineGain=a.createGain(); engineGain.gain.value=0;
     engineOsc.connect(engineFilter); engineFilter.connect(engineGain); engineGain.connect(audio.master);
     engineOsc.start();
-  }catch(e){}
+  }catch { /* Optional browser operation. */ }
 }
 function updateEngineSound(){
   const a=audio.ctx;
@@ -241,7 +241,7 @@ async function netGetRoom(){
     const raw=await res.json();
     netUp();
     return parseRoom(raw);
-  }catch(e){ netDown(); return null; }
+  }catch{ netDown(); return null; }
 }
 /* Çizilen pisti odaya yaz. Başarısızsa false: çağıran yerleşik piste döner. */
 async function netPutTrack(code){
@@ -249,7 +249,7 @@ async function netPutTrack(code){
   try{
     await fbFetch(roomPath('/track')+'?print=silent',{method:'PUT',headers:JSON_HDR,body:JSON.stringify({code})});
     netUp(); return true;
-  }catch(e){ netDown(); return false; }
+  }catch{ netDown(); return false; }
 }
 async function netPutMe(entry){
   if(offline){ localRoom.players[uid]=Object.assign({},entry,{ts:Date.now()}); netUp(); return true; }
@@ -260,7 +260,7 @@ async function netPutMe(entry){
     const saved=await res.json();
     applySrvSample(Number(saved&&saved.ts),sentAt,Date.now());
     netUp(); return true;
-  }catch(e){ netDown(); return false; }
+  }catch{ netDown(); return false; }
 }
 /* Odaya girerken, faz/bayatlık kararı vermeden önce saati kilitle. */
 async function netSyncClock(){
@@ -270,18 +270,18 @@ async function netSyncClock(){
     const res=await fbFetch(roomPath('/players/'+uid+'/ts'),{method:'PUT',headers:JSON_HDR,body:JSON.stringify(SRV_TS)});
     applySrvSample(Number(await res.json()),sentAt,Date.now());
     netUp(); return true;
-  }catch(e){ netDown(); return false; }
+  }catch{ netDown(); return false; }
 }
 async function netPatchMeta(patch){
   if(offline){ localPatch(localRoom.meta,Object.assign({ts:SRV_TS},patch)); return true; }
   try{ await fbFetch(roomPath('/meta')+'?print=silent',{method:'PATCH',headers:JSON_HDR,
         body:JSON.stringify(Object.assign({ts:SRV_TS},patch))}); netUp(); return true; }
-  catch(e){ netDown(); return false; }
+  catch{ netDown(); return false; }
 }
 async function netPutBots(obj){
   if(offline) return true;               // tek başına modda botları zaten biz simüle ediyoruz
   try{ await fbFetch(roomPath('/bots')+'?print=silent',{method:'PUT',headers:JSON_HDR,body:JSON.stringify(obj)}); return true; }
-  catch(e){ return false; }
+  catch{ return false; }
 }
 function netDropBots(){
   if(offline) return Promise.resolve();
@@ -1530,7 +1530,7 @@ async function leaveRoom(){
   localPhase='menu';
   const alone=Object.keys(remoteCars).length===0;
   if(roomCode){
-    try{ await netDropPlayer(uid); if(alone){ await netDropBots(); await netDropRoom(); } }catch(e){}
+    try{ await netDropPlayer(uid); if(alone){ await netDropBots(); await netDropRoom(); } }catch { /* Optional browser operation. */ }
   }
   remoteCars={}; botCars={}; botField=null;
   trailPts=[]; dustPts=[]; smokePts=[]; sparkPts=[];
@@ -1582,7 +1582,7 @@ if(inviteBtn) inviteBtn.addEventListener('click',async()=>{
   const url=location.origin+location.pathname.replace(/[^/]*$/,'')+'index.html#oda='+encodeURIComponent(roomCode);
   try{
     if(navigator.clipboard&&window.isSecureContext){ await navigator.clipboard.writeText(url); tellHint($('startHint'),'🔗 Davet linki kopyalandı — arkadaşın açınca bu odaya düşer.'); return; }
-  }catch(e){}
+  }catch { /* Optional browser operation. */ }
   window.prompt('Davet linkini kopyala:',url);
 });
 
@@ -1608,10 +1608,10 @@ $('randBtn').addEventListener('click',()=>{
 
 /* Tek başına modun son ayarı (araç, bot, tur) bir sonraki sürüşte hazır olsun. */
 const SOLO_KEY='apexShift.solo';
-function soloPrefs(){ try{ return JSON.parse(localStorage.getItem(SOLO_KEY))||{}; }catch(e){ return {}; } }
+function soloPrefs(){ try{ return JSON.parse(localStorage.getItem(SOLO_KEY))||{}; }catch{ return {}; } }
 function saveSoloPrefs(){
   if(!offline) return;
-  try{ localStorage.setItem(SOLO_KEY,JSON.stringify({veh:cfg.vehId,bots:cfg.bots,level:cfg.botLevel,laps:cfg.laps,night:cfg.night})); }catch(e){}
+  try{ localStorage.setItem(SOLO_KEY,JSON.stringify({veh:cfg.vehId,bots:cfg.bots,level:cfg.botLevel,laps:cfg.laps,night:cfg.night})); }catch { /* Optional browser operation. */ }
 }
 
 /* Odaya gir. Üç yol aynı akıştan geçiyor:

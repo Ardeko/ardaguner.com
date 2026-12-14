@@ -2,7 +2,6 @@ import { useRef } from "react";
 import Reveal from "../Reveal";
 import Icon from "./Icon";
 import KineticTitle from "../motion/KineticTitle";
-import ScrollFill from "../motion/ScrollFill";
 import Marquee from "../motion/Marquee";
 import { useSpotlight, useTilt } from "../motion/pointer";
 
@@ -87,8 +86,8 @@ function About({ strings, language }) {
       <div className="shell">
         <div className="section-head">
           <div>
-            <span className="eyebrow">{tr ? "Kimim" : "Who I am"}</span>
-            <KineticTitle lead={tr ? "Hakkımda" : "About"} accent={tr ? "birkaç söz" : "in short"} />
+            <span className="eyebrow">{tr ? "Profil" : "Profile"}</span>
+            <KineticTitle accent={A.title} />
           </div>
         </div>
 
@@ -118,14 +117,16 @@ function About({ strings, language }) {
                 {p}
               </Reveal>
             ))}
+            <div className="profile-links">
+              <a href="#experience">{A.workExperience} ↓</a>
+              <a href="#skills">{A.skills} ↓</a>
+            </div>
           </div>
         </div>
 
-        <ScrollFill text={A.philosophy} className="about-philosophy display" />
-
         <div className="about-bento" ref={izgara}>
           {/* --- Deneyim --- */}
-          <Reveal className="bcard spot b-exp">
+          <Reveal id="experience" className="bcard spot b-exp">
             <h3 className="bcard-title">
               <Icon name="briefcase" size={16} />
               {A.workExperience}
@@ -137,6 +138,7 @@ function About({ strings, language }) {
                   <span className="exp-role">
                     <span className="exp-org">{j.kurum}</span>
                     {j.unvan && <span className="exp-title">{j.unvan}</span>}
+                    {A.responsibilities[j.i] && <span className="exp-detail">{A.responsibilities[j.i]}</span>}
                   </span>
                   {j.suruyor && (
                     <span className="now-tag">
@@ -158,6 +160,9 @@ function About({ strings, language }) {
             <p className="edu-years display">{tire(egitim.yil)}</p>
             <p className="edu-school">{okul.kurum}</p>
             {okul.unvan && <p className="edu-dept">{okul.unvan}</p>}
+            <p className="edu-detail">{A.languagesSpoken}</p>
+            <h4>{A.certificates}</h4>
+            <p className="edu-detail">MathWorks · MATLAB Onramp · Simulink Onramp</p>
           </Reveal>
 
           {/* --- Hobiler --- */}
@@ -179,7 +184,7 @@ function About({ strings, language }) {
           </Reveal>
 
           {/* --- Yetenekler --- */}
-          <Reveal className="bcard spot b-stack">
+          <Reveal id="skills" className="bcard spot b-stack">
             <h3 className="bcard-title">
               <Icon name="code" size={16} />
               {A.skills}

@@ -31,8 +31,8 @@ let el={}, ctx=null, bound=false;
 
 /* ── yardımcılar ─────────────────────────────────────────────────────── */
 const cloneSpec=s=>s?{...s,pts:s.pts.map(p=>p.slice())}:null;
-function readJSON(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
-function writeJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function readJSON(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch{ return d; } }
+function writeJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch { /* Optional browser operation. */ } }
 function prefs(){ return Object.assign({size:'m',hw:G.HW_DEF,theme:'grass',smooth:1},readJSON(LS_PREF,{})); }
 function savePrefs(p){ writeJSON(LS_PREF,Object.assign(prefs(),p)); }
 const fmtKm=m=>(m/1000).toFixed(2).replace('.',',')+' km';
@@ -74,7 +74,7 @@ export function paintThumb(cv,spec,w,h){
   const th=TH[spec.theme]||TH.grass, {W,H}=G.sizeOf(spec);
   c.fillStyle=th.bg; c.fillRect(0,0,w,h);
   const s=Math.min((w-8)/W,(h-8)/H), ox=(w-W*s)/2, oy=(h-H*s)/2;
-  let trk; try{ trk=G.analyze(G.toWorld(spec),spec.hw).trk; }catch(e){ return; }
+  let trk; try{ trk=G.analyze(G.toWorld(spec),spec.hw).trk; }catch{ return; }
   c.beginPath();
   for(let i=0;i<trk.n;i+=2){ const x=ox+trk.xs[i]*s, y=oy+trk.ys[i]*s; i?c.lineTo(x,y):c.moveTo(x,y); }
   c.closePath(); c.lineJoin='round';
@@ -139,15 +139,15 @@ function saveDraft(){
   try{
     if(st.spec) localStorage.setItem(LS_DRAFT,G.encodeSpec(st.spec));
     else localStorage.removeItem(LS_DRAFT);
-  }catch(e){}
+  }catch { /* Optional browser operation. */ }
 }
-export function loadDraft(){ try{ return G.decodeSpec(localStorage.getItem(LS_DRAFT)||''); }catch(e){ return null; } }
+export function loadDraft(){ try{ return G.decodeSpec(localStorage.getItem(LS_DRAFT)||''); }catch{ return null; } }
 
 function reanalyze(now){
   clearTimeout(st.anTimer);
   const run=()=>{
     st.an=null;
-    if(st.spec){ try{ st.an=G.analyze(G.toWorld(st.spec),st.spec.hw); }catch(e){ st.an=null; } }
+    if(st.spec){ try{ st.an=G.analyze(G.toWorld(st.spec),st.spec.hw); }catch{ st.an=null; } }
     renderStats(); requestDraw();
   };
   if(now) run(); else st.anTimer=setTimeout(run,60);
@@ -420,7 +420,6 @@ function onDown(e){
   if(st.mode==='start'){
     const hit=hitRoad(wp);
     if(!hit){ toast('Yolun üstüne dokun.','bad'); return; }
-    const {W,H}=worldSize();
     const ptsW=G.rebase(G.toWorld(st.spec),hit.s,56);
     const next=cloneSpec(st.spec); next.pts=G.toNorm(ptsW,next.size);
     setSpec(next,true);
@@ -444,7 +443,7 @@ function onMove(e){
     }
   }
 }
-function onUp(e){
+function onUp(){
   if(st.mode==='free'&&st.stroke){
     const stroke=st.stroke; st.stroke=null;
     finishStroke(stroke); return;
@@ -516,7 +515,7 @@ async function share(){
   const url=shareUrl(st.spec);
   try{
     if(navigator.clipboard&&window.isSecureContext){ await navigator.clipboard.writeText(url); toast('🔗 Link kopyalandı — açan herkes bu pisti görür.'); return; }
-  }catch(e){}
+  }catch { /* Optional browser operation. */ }
   window.prompt('Pist linkini kopyala:',url);
 }
 function generate(style){

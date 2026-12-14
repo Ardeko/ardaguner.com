@@ -47,7 +47,7 @@ function Hero({ language, strings, roles, ready }) {
     const t = window.setInterval(() => {
       setDondu(true);
       setRol((r) => (r + 1) % roles.length);
-    }, 2600);
+    }, 4600);
     return () => window.clearInterval(t);
   }, [ready, roles.length]);
 
@@ -57,7 +57,9 @@ function Hero({ language, strings, roles, ready }) {
       if (kelimeRef.current) setGenislik(kelimeRef.current.getBoundingClientRect().width);
     };
     olc();
-    document.fonts?.ready?.then(olc);
+    const observer = new ResizeObserver(olc);
+    observer.observe(kelimeRef.current);
+    return () => observer.disconnect();
   }, [rol, language]);
 
   useGSAP(
@@ -69,13 +71,13 @@ function Hero({ language, strings, roles, ready }) {
       tl.fromTo(
         q(".hn-char"),
         { yPercent: 118, rotate: 8 },
-        { yPercent: 0, rotate: 0, duration: 1.35, stagger: 0.05, clearProps: "transform" },
+        { yPercent: 0, rotate: 0, duration: 1.05, stagger: 0.05, clearProps: "transform" },
         0.08
       )
         .fromTo(
           q(".deck-intro"),
           { y: 150, autoAlpha: 0, rotateX: -34, scale: 0.86 },
-          { y: 0, autoAlpha: 1, rotateX: 0, scale: 1, duration: 1.7, stagger: 0.09, clearProps: "transform" },
+          { y: 0, autoAlpha: 1, rotateX: 0, scale: 1, duration: 1.12, stagger: 0.075, clearProps: "transform" },
           0.22
         )
         .fromTo(
@@ -85,22 +87,18 @@ function Hero({ language, strings, roles, ready }) {
           0.4
         );
 
-      // Kaydırınca yalnız dekoratif kart yığını yukarı süzülüyor.
-      gsap.to(q(".deck"), {
-        yPercent: -12,
-        ease: "none",
-        scrollTrigger: { trigger: kok.current, start: "top top", end: "bottom top", scrub: true },
+      // Masaüstünde kart grubu hafifçe yükselir.
+      gsap.matchMedia().add("(min-width: 901px)", () => {
+        gsap.to(q(".deck"), {
+          yPercent: -6,
+          ease: "none",
+          scrollTrigger: { trigger: kok.current, start: "top top", end: "bottom top", scrub: true },
+        });
       });
     },
     { scope: kok, dependencies: [ready] }
   );
 
-  /* Artikel role göre seçiliyor ("an instructor"). İngilizce'de artikel
-     sese bakıyor; mevcut dört rol için sesli harf kontrolü doğru. */
-  const rolAd = roles[rol] || "";
-  const artikel = /^[aeiou]/i.test(rolAd) ? "An " : "A ";
-  const cumle =
-    language === "tr" ? ["Bir ", " İstanbul'da yaşıyor."] : [artikel, " based in Istanbul."];
   const onceki = dondu ? (rol - 1 + roles.length) % roles.length : null;
 
   return (
@@ -129,7 +127,6 @@ function Hero({ language, strings, roles, ready }) {
           </h1>
 
           <p className="hero-role hero-anim">
-            {cumle[0]}
             <span className="role-slot" style={genislik ? { width: `${genislik}px` } : undefined}>
               {onceki !== null && (
                 <span key={`o-${rol}`} className="role-word is-out display" aria-hidden="true">
@@ -140,7 +137,7 @@ function Hero({ language, strings, roles, ready }) {
                 {roles[rol]}
               </span>
             </span>
-            {cumle[1]}
+            <span className="hero-place">{strings.hero.location}</span>
           </p>
 
           <p className="lede hero-lede hero-anim">{strings.hero.subtitle}</p>
@@ -159,7 +156,7 @@ function Hero({ language, strings, roles, ready }) {
                 tıklama hedefi kaçıyordu). Hareket yerinde: ışık süpürüyor,
                 ikon bir tık aşağı iniyor — indirme jesti. */}
             <a
-              href={language === "tr" ? "/files/arda-guner-cv-tr.pdf" : "/files/arda-guner-cv-en.pdf"}
+              href={language === "tr" ? "/files/arda-guner-2026-tr.pdf" : "/files/arda-guner-2026-en.pdf"}
               className="btn btn-ghost btn-cv"
               target="_blank"
               rel="noopener noreferrer"
@@ -170,24 +167,22 @@ function Hero({ language, strings, roles, ready }) {
             </a>
           </div>
 
-          {/* Rakamlar projects.js'ten sayılıyor, elle yazılmıyor. */}
-          <dl className="hero-stats hero-anim">
-            {[
-              [sayilar.projects, strings.hero.stats.projects],
-              [sayilar.live, strings.hero.stats.live],
-              [sayilar.games, strings.hero.stats.games],
-            ].map(([deger, etiket]) => (
-              <div className="hero-stat" key={etiket}>
-                <dt className="display">
-                  <CountUp value={deger} start={ready} duration={1800} />
-                </dt>
-                <dd className="eyebrow is-bare">{etiket}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
-
-        <HeroDeck strings={strings} label={strings.hero.deckLabel} />
+        <HeroDeck strings={strings} />
+        <dl className="hero-stats hero-anim">
+          {[
+            [sayilar.projects, strings.hero.stats.projects],
+            [sayilar.live, strings.hero.stats.live],
+            [sayilar.games, strings.hero.stats.games],
+          ].map(([deger, etiket]) => (
+            <div className="hero-stat" key={etiket}>
+              <dt className="display">
+                <CountUp value={deger} start={ready} duration={1050} />
+              </dt>
+              <dd className="eyebrow is-bare">{etiket}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <span className="hero-scroll" aria-hidden="true">

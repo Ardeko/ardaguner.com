@@ -23,8 +23,15 @@ import { lenisRef } from "./lenis";
 ------------------------------------------------------------------- */
 
 function SmoothScroll() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const ilk = useRef(true);
+  useEffect(() => {
+    if (!hash || hash.startsWith("#tl-")) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(hash.slice(1))?.scrollIntoView({behavior: "instant"});
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash]);
 
   // Rota değişince başa dön. İlk yüklemede DEĞİL: tarayıcı yenilemede
   // kaldığın yeri geri getiriyor, onu ezmemek gerekiyor. Hash varsa
@@ -34,7 +41,7 @@ function SmoothScroll() {
       ilk.current = false;
       return;
     }
-    if (!window.location.hash) window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
 
   useEffect(() => {

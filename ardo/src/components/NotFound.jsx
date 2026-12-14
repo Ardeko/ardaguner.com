@@ -27,7 +27,7 @@ function NotFound({ strings }) {
   }, [N.title]);
 
   return (
-    <main className="page not-found">
+    <main id="main-content" className="page not-found">
       <div className="shell nf-inner">
         <div className="nf-art" aria-hidden="true">
           <img src="/lost/lost.webp" alt="" width="720" height="720" decoding="async" />

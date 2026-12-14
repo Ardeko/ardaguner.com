@@ -128,7 +128,7 @@ export function initAudio(){
     audio.master=audio.ctx.createGain(); audio.master.gain.value=0.32;
     audio.master.connect(audio.ctx.destination);
     if(audio.ctx.state==='suspended') audio.ctx.resume();
-  }catch(e){ audio.ctx=null; }
+  }catch{ audio.ctx=null; }
 }
 export function beep(freq,dur,type,vol){
   const a=audio.ctx;
@@ -142,7 +142,7 @@ export function beep(freq,dur,type,vol){
     g.gain.exponentialRampToValueAtTime(vol||0.22,t+0.02);
     g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
     o.start(t); o.stop(t+dur+0.03);
-  }catch(e){}
+  }catch { /* Optional browser operation. */ }
 }
 export const sfx={
   countdown(){ beep(440,0.09,'square',0.16); },

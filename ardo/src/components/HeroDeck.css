@@ -1,0 +1,175 @@
+.hero-role {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: .6rem;
+  font-size: clamp(1.6rem, 2.25vw, 2.2rem);
+}
+.hero-place {
+  font: 500 .8rem var(--font-body);
+  letter-spacing: .04em;
+  display: flex;
+  align-items: center;
+  gap: .95rem;
+}
+.hero-place::before { content: ""; width: 1.8rem; height: 1px; background: var(--stroke-strong); }
+
+.deck {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+  padding: 0 1.5%;
+}
+.deck-stage {
+  position: relative;
+  perspective: 1200px;
+  aspect-ratio: 1.24;
+  --x: 0;
+  --y: 0;
+}
+.deck-stage::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(ellipse, #749dc137, transparent 68%);
+  pointer-events: none;
+}
+.deck-slot {
+  position: absolute;
+  aspect-ratio: 16/9;
+  width: var(--width);
+  transform: translate(calc(var(--x) * var(--depth)), calc(var(--y) * var(--depth))) rotate(var(--tilt));
+  transition: transform .5s var(--ease);
+}
+.deck-ardio { --width: 56%; --tilt:-7deg; --depth:10px; left: 0; top: 12%; }
+.deck-beglobal { --width: 50%; --tilt:6deg; --depth:17px; right: 0; top: 4%; }
+.deck-torpidodan { --width: 57%; --tilt:-5deg; --depth:22px; left: 1%; top: 53%; }
+.deck-koncolos { --width: 55%; --tilt:5deg; --depth:28px; right: 0; top: 43%; }
+.deck-intro, .deck-card { width: 100%; height: 100%; }
+.deck-card {
+  display: block;
+  padding: 0;
+  position: relative;
+  border: 1px solid #ffffff35;
+  border-radius: clamp(10px, 1.2vw, 20px);
+  overflow: hidden;
+  box-shadow: 0 18px 42px #0008;
+  background: #0a0b0e;
+  cursor: pointer;
+}
+.deck-art { display: block; width: 100%; height: 100%; object-fit: cover; }
+.deck-logo { position: absolute; width: 54%; left: 4%; top: 4%; filter: drop-shadow(0 2px 6px #000); }
+.deck-glint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--light-x) var(--light-y), #ffffff30, transparent 55%);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.deck-koncolos .deck-glint {
+  background: radial-gradient(circle at var(--light-x) var(--light-y), #f0faff40, #acd8f817 22%, #0005 65%);
+}
+.deck-slot:focus-within { z-index: 2; }
+@media (hover:hover) {
+  .deck-slot:hover { z-index: 2; }
+  .deck-slot:hover .deck-open { background: #fff; color: #111; }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .deck-slot:hover .deck-glint { opacity: 1; }
+  .deck-slot:is(:hover,:focus-within) { transform: translateY(-4%) rotateX(calc(-7deg * var(--y))) rotateY(calc(9deg * var(--x))) scale(1.12); }
+}
+body:has(.preview[open]) { overflow: hidden; }
+.preview {
+  max-width: min(90vw, 650px);
+  width: 100%;
+  max-height: 90dvh;
+  background: #101114;
+  border: 1px solid var(--stroke-strong);
+  border-radius: 22px;
+  margin: auto;
+  padding: 0;
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+.preview::backdrop { background: #040507d9; backdrop-filter: blur(10px); }
+.preview-image { position: relative; aspect-ratio: 16/9; touch-action: pan-y pinch-zoom; }
+.preview-image .deck-art { animation: preview-in .4s var(--ease); }
+@keyframes preview-in { from { opacity: .45; } }
+.preview-body { padding: clamp(1rem, 4vw, 2rem); }
+.preview-body h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin: .3em 0 .2em; line-height: 1.08; }
+.preview-body p { color: var(--muted); line-height: 1.6; }
+.preview-body .tech { margin-block: 1rem 1.5rem; }
+.deck-strip { display: flex; align-items: center; gap: .65rem; }
+.deck-no { font: .75rem monospace; white-space: nowrap; color: var(--muted); }
+.deck-strip .status { margin-right: auto; letter-spacing: .05em; }
+.deck-strip button, .preview-close {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #101216db;
+  border: 1px solid var(--stroke-strong);
+  color: var(--text);
+  font: 1.25rem var(--font-body);
+  width: 44px;
+  height: 44px;
+  flex: none;
+  cursor: pointer;
+}
+.preview-close { position: absolute; top: 12px; right: 12px; }
+.preview button:is(:hover,:focus-visible) { color: var(--bg); background: var(--text); }
+@media (max-width: 900px) {
+  .hero { padding-top: 5.4rem; padding-bottom: 2rem; min-height: auto; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); max-width: 580px; }
+  .hero-name { font-size: clamp(4.75rem, 18vw, 7.8rem); margin-block: 1.2rem; }
+  .hero-lede { font-size: 1rem; margin-bottom: 1.2rem; }
+  .hero-role { font-size: 1.55rem; margin-bottom: .4rem; }
+  .deck { width: 96%; justify-self: center; grid-area: auto; margin-top: 2.25rem; }
+  .hero-stats { margin-top: 1.2rem; width: 100%; max-width: none; }
+  .hero-stat { flex-direction: row; align-items: center; gap: .5rem; }
+  .hero-stat dt { font-size: 1.85rem; }
+  .hero-stat dd { margin: 0; }
+}
+@media (max-width: 430px) {
+  .hero-actions { gap: .5rem; }
+  .hero-actions .btn { padding-inline: .95rem; font-size: .84rem; }
+  .hero-stat + .hero-stat { padding-left: .8rem; }
+  .hero-stat { padding-right: .35rem; }
+}
+@media (max-width: 365px) {
+  .hero-actions .btn { padding-inline: .67rem; font-size: .78rem; }
+  .hero-stat { flex-direction: column; align-items: start; gap: 0; }
+  .deck-no { display: none; }
+}
+
+.deck-open {
+  position: absolute;
+  bottom: 5%;
+  left: 4%;
+  padding: .33rem .6rem;
+  border-radius: 24px;
+  background: #080b10dc;
+  border: 1px solid #ffffff45;
+  color: white;
+  font: 500 .73rem var(--font-body);
+}
+.deck-open span { margin-left: .3em; }
+@media(max-width: 700px) {
+  .deck-open { font-size: 0; padding: 4px; line-height: 1; }
+  .deck-open span { font-size: .76rem; margin: 0; }
+  .deck-ardio .deck-open, .deck-torpidodan .deck-open { bottom: 4%; }
+  .deck-koncolos .deck-open, .deck-beglobal .deck-open { left: auto; right: 4%; }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .hero-grid { max-width: 520px; }
+  .hero-name { font-size: 6.8rem; }
+  .deck { margin-top: 2rem; }
+}
+@media (max-width: 359px) {
+  .hero { padding-top: 4.5rem; }
+  .hero-name { font-size: 4rem; margin-block: .9rem; }
+  .hero-role { font-size: 1.35rem; gap: .6rem; }
+  .hero-lede { font-size: .92rem; }
+  .deck { margin-top: 1.5rem; }
+}

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Reveal from "../Reveal";
 import Icon from "./Icon";
@@ -26,19 +26,31 @@ const MAILLER = ["ardaguner2000@gmail.com", "ardaguner@hotmail.com"];
 
 function Footer({ strings, language, tip }) {
   const kok = useRef(null);
+  const [feedback, setFeedback] = useState("");
+  const timer = useRef();
   const [kopyalanan, setKopyalanan] = useState("");
   const F = strings.footer;
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   // Mobilde mailto: bir uygulama açar; çoğu ziyaretçi adresi başka bir
   // yere yapıştırmak ister. Kopyala düğmesi o adımı kısaltıyor.
-  const kopyala = async (mail) => {
+  const kopyala = async (mail, button) => {
+    window.clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(mail);
       setKopyalanan(mail);
-      window.setTimeout(() => setKopyalanan(""), 1800);
+      setFeedback(F.copied);
     } catch {
-      /* pano izni yoksa mailto linki zaten duruyor */
+      const range = document.createRange();
+      range.selectNodeContents(button.previousElementSibling);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      setFeedback(F.failed);
     }
+    timer.current = window.setTimeout(() => {
+      setKopyalanan("");
+      setFeedback("");
+    }, 3200);
   };
 
   useGSAP(
@@ -122,7 +134,7 @@ function Footer({ strings, language, tip }) {
                 <button
                   type="button"
                   className={`copy-btn${kopyalanan === mail ? " is-done" : ""}`}
-                  onClick={() => kopyala(mail)}
+                  onClick={e => kopyala(mail, e.currentTarget)}
                   aria-label={`${F.copy}: ${mail}`}
                 >
                   <Icon name={kopyalanan === mail ? "check" : "copy"} size={13} />
@@ -145,6 +157,7 @@ function Footer({ strings, language, tip }) {
               <Icon name="external" size={14} className="contact-ext" />
             </li>
           </ul>
+          <div className="copy-status" role="status">{feedback}</div>
         </Reveal>
       </div>
 

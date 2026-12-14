@@ -11,7 +11,7 @@
   },
   "hero": {
     "title": "Hi, I’m Arda!",
-    "subtitle": "I build web applications and independent games.",
+    "subtitle": "I build web and mobile applications and design independent games.",
     "tipTitle": "Software Tip",
     "aboutButton": "Learn More About Me",
     "ardioButton": "💬 Chat with Ardio",
@@ -21,54 +21,67 @@
       "games": "games"
     },
     "founderChip": "Founder of Ardeko Studios",
-    "deckLabel": "Go to selected work"
+    "deckLabel": "Four project previews",
+    "previous": "Previous project",
+    "next": "Next project",
+    "explore": "Preview",
+    "location": "Istanbul",
+    "close": "Close preview"
   },
   "about": {
     "title": "About Me",
     "description": "Hi, I’m Arda Güner. I started with C++ and today I build projects across web, mobile and game development.",
     "detailedDescription": [
-      "Hello, I’m Arda Güner. I started my software development journey with C++, and the grounding it gave me in algorithms and memory management still shapes how I approach every new technology. Over time I moved into modern web technologies and built a strong technical foundation there. I develop sustainable, high-performance, user-focused web applications with the JavaScript ecosystem — React, TypeScript and Node.js in particular — as well as Next.js and ASP.NET Core. I see software not just as a job, but as a continuously evolving problem-solving discipline.",
-      "These days my focus is on game development: desktop game projects in Python and Delphi, and mobile and web games with Godot 4 and Phaser 3 + Matter.js. On mobile I build user-friendly, scalable applications with Flutter and Dart, and use Capacitor to bring my web-based games to mobile platforms. I’m also actively learning Kotlin and continually working to deepen my technical expertise on mobile platforms.",
-      "In the past, I worked as a coding and computer science instructor, helping children develop algorithmic thinking and problem-solving skills. In Scratch-based workshops, my focus was not only on teaching how to code, but on building systematic thinking, step-by-step reasoning, and a creative, productive mindset.",
-      "Alongside these, I solo-develop independent (indie) games under my own game studio, Ardeko Studios, bringing my creative concepts and gaming passions to life."
+      "I’m Arda Güner, a software engineer based in Istanbul and the founder of Ardeko Studios. I studied software engineering at Altınbaş University and wrote my first programs in C++.",
+      "I started out in technical support and network monitoring. At TAC, I developed React components for data visualisation. In Üsküdar, I taught children Scratch and robotics. Today I work as a software support engineer at BENTAŞ.",
+      "My independent work spans browser-based communication tools and mobile apps. At my studio I design and develop games from the first idea through to release. My research interests include computer vision for autonomous vehicles and real-time graphics."
     ],
-    "workExperience": "Work Experience",
+    "workExperience": "Career overview",
     "education": "Education",
     "educationDetails": "2018-2023: Altınbaş University, Software Engineering",
     "jobs": [
-      "2019-2021: DNY, Technical Support Intern",
-      "2023: Fit Computing and Consulting, Network Monitoring Intern",
+      "2019-2021: DNY Bilişim, Technical Support",
+      "2023: Fit Bilişim ve Danışmanlık, Network Monitoring Intern",
       "2023-2025: TAC A.Ş., Software Development Specialist",
       "2025-2026: Üsküdar Ünalan Children’s University, Coding and Computer Science Instructor",
       "2026-Present: BENTAŞ A.Ş., Software Support Engineer",
       "2026-Present: Ardeko Studios, Founder & Game Developer"
     ],
-    "skills": "My Skills",
+    "skills": "Technical skills",
     "languages": "Programming Languages: C++, C#, Python, JavaScript, TypeScript, Delphi (Object Pascal), Dart",
     "webTechnologies": "Web & Backend: React, Next.js, Node.js, Tailwind CSS, ASP.NET Core, FastAPI, SignalR",
-    "gameTechnologies": "Game Development: Godot 4, Phaser 3 + Matter.js, Pygame, FireMonkey, Capacitor",
+    "gameTechnologies": "Games and mobile: Godot 4, GDScript, Phaser 3, Matter.js, Pygame, FireMonkey, Capacitor, Flutter",
     "databases": "Databases: MSSQL, MySQL, MongoDB",
     "tools": "Tools & Practices: Git/GitHub, Vite, Docker, CI/CD, i18n & localization",
     "os": "Platforms: Windows, macOS, Linux (Ubuntu), Android & iOS",
     "additionalSkills": [
-      "Algorithm design and problem solving",
-      "Physics-based game mechanics and performance optimization",
-      "Mobile release pipelines (App Store, Google Play)",
-      "Multilingual (i18n) and RTL-ready interface development"
+      "Data visualisation and API integration",
+      "Computer vision and autonomous navigation",
+      "Real-time communication and multiplayer systems",
+      "Build and release workflows for mobile apps"
     ],
-    "hobbies": "Hobbies",
+    "hobbies": "Outside work",
     "hobbyList": [
-      "Developing creative game ideas",
-      "Watching sci-fi movies",
-      "Ice skating to refresh both mind and body",
-      "Scuba diving to explore the depths of nature",
-      "Drone piloting to merge technology with hobbies"
+      "Game design",
+      "Science fiction films",
+      "Ice skating",
+      "Scuba diving",
+      "Flying drones"
     ],
-    "philosophy": "My life philosophy is to always learn, explore, and be open to new opportunities.",
-    "githubCTA": "Additionally, I share my projects on my GitHub profile. For more:",
+    "githubCTA": "Browse the code behind my public projects.",
     "githubLink": "GitHub Profile",
     "now": "Now",
-    "focus": "Focus areas"
+    "focus": "Areas of practice",
+    "responsibilities": [
+      "Helped customers troubleshoot technical issues.",
+      "Monitored network performance and contributed to improvements in network efficiency.",
+      "Built web components for Goldenhorn, integrated APIs, refactored legacy code and set up automated tests.",
+      "Used mini-games and sensor projects to teach algorithms and problem solving.",
+      "",
+      "I design, develop and publish games for the web, mobile and desktop."
+    ],
+    "languagesSpoken": "Turkish · Native   /   English · Advanced",
+    "certificates": "Certificates"
   },
   "projects": {
     "restricted": "This project is restricted due to copyright."
@@ -80,20 +93,22 @@
     "copy": "Copy",
     "copied": "Copied",
     "heading": "Let's work together",
-    "lede": "Projects, collaborations, or just a hello — the inbox is open.",
+    "lede": "Get in touch about software projects, studio work or collaborations.",
     "mailCta": "Send an email",
-    "skylineAlt": "Istanbul skyline: Galata Tower, Hagia Sophia, the Blue Mosque and Süleymaniye, the Bosphorus Bridge."
+    "skylineAlt": "Istanbul skyline: Galata Tower, Hagia Sophia, the Blue Mosque and Süleymaniye, the Bosphorus Bridge.",
+    "failed": "Address selected. Use your device’s copy command."
   },
   "cv": {
     "title": "Resume",
-    "downloadButton": "PDF File (EN)"
+    "downloadButton": "Résumé · PDF"
   },
   "projectLabels": {
     "status": {
       "live": "Live",
       "source": "Source",
       "wip": "In development",
-      "restricted": "Not shared — copyright"
+      "restricted": "Private",
+      "archive": "Archived"
     },
     "category": {
       "game": "Game",
@@ -104,19 +119,20 @@
     },
     "link": {
       "github": "Source code",
-      "live": "Live",
+      "live": "Visit site",
       "promo": "Overview",
       "play": "Play",
       "download": "Download",
       "appStore": "App Store",
       "googlePlay": "Google Play",
-      "itch": "itch.io"
+      "itch": "itch.io",
+      "study": "Explore the project"
     }
   },
   "projectItems": {
     "protocol": {
       "title": "Protocol",
-      "desc": "An exciting race of speed and strategy. One of my earliest game experiments."
+      "desc": "One of my first top-down arcade racing games, built around speed and strategy."
     },
     "ardobot": {
       "title": "Ardobot",
@@ -124,7 +140,7 @@
     },
     "teknofest": {
       "title": "Teknofest Autonomous Underwater Drone",
-      "desc": "An underwater drone built around autonomous computer vision. The software side centred on real-time image analysis."
+      "desc": "I worked on computer vision and PID control for autonomous navigation with the EVA team. In the underwater vehicle project, the goal was for the vehicle to navigate independently."
     },
     "wordeko": {
       "title": "Wordeko",
@@ -136,19 +152,23 @@
     },
     "renault": {
       "title": "Renault Appointment & Inspection",
-      "desc": "An appointment and vehicle inspection app built for Renault MAIS."
+      "desc": "A mobile interface for managing vehicle inspections and appointments for Renault MAIS."
     },
     "ardaguner": {
       "title": "ardaguner.com",
-      "desc": "My personal portfolio site — projects, skills and contact in one place."
+      "desc": "The portfolio you’re exploring, with my project archive, development notes and Code Lab."
     },
     "stok": {
       "title": "Stock Statement Web App",
-      "desc": "A filterable stock tracking application on ASP.NET Core MVC, backed by an MSSQL database."
+      "desc": "An ASP.NET Core MVC application that queries inventory movements with SQL stored procedures and presents them in a filterable report."
     },
     "ardio": {
       "title": "Ardio",
-      "desc": "A voice and text chat app built with SignalR and WebRTC: studio-quality Opus audio, RNNoise and DeepFilterNet3 noise suppression, camera and screen sharing. No account needed. Web and Windows."
+      "desc": "Formerly REVO. Join a room, talk and share your screen without an account. SignalR manages the room while WebRTC carries voice and video between participants.",
+      "notes": {
+        "label": "How a voice room works",
+        "text": "SignalR on ASP.NET Core brings participants into a room. Browsers exchange audio and video through WebRTC. Users can change Opus audio quality mid-call. The Windows client runs the same interface through Photino and WebView2."
+      }
     },
     "nebula": {
       "title": "Nebula — Bubble Shooter",
@@ -160,7 +180,7 @@
     },
     "ardekostudios": {
       "title": "ardekostudios.com",
-      "desc": "The Ardeko Studios site — built on React 19, Vite 8 and Tailwind v4, bilingual TR/EN."
+      "desc": "The bilingual home of my studio, with game previews, in-browser interactions and store links."
     },
     "kafa": {
       "title": "Kafa Kafaya",
@@ -176,7 +196,7 @@
     },
     "sarteks": {
       "title": "Sarteks Makina",
-      "desc": "The corporate site for Sarteks Makina — Adana-based, supplying the world’s leading textile machinery, consumables and after-sales service to the Turkish spinning industry for over 50 years. Built on Next.js 16, shipped in 10 languages with RTL support."
+      "desc": "A multilingual catalogue of spinning machinery and spare parts, with right-to-left navigation and layouts in Arabic."
     },
     "forza": {
       "title": "Forza Orbit",
@@ -184,7 +204,7 @@
     },
     "apex": {
       "title": "Apex Shift",
-      "desc": "Three modes in the browser: race anyone who enters the same room code; draw your own circuit and race it seconds later in Track Draw (bots, a time-trial ghost, share by link); or run your own team in idle manager mode. A NASCAR oval with a 12-car grid, drafting, crashes and pit stops."
+      "desc": "Draw a track in the browser, chase your ghost or invite friends with a room code. In manager mode, step out of the car and run the team."
     },
     "dny": {
       "title": "DNY Bilişim",
@@ -192,7 +212,16 @@
     },
     "torpidodan": {
       "title": "Torpidodan",
-      "desc": "A used-car trading simulation. A car’s real worth stays hidden from you; all you get is a noisy estimate. Pay for an inspection to cut the noise — or take the risk and pay for it at the negotiating table."
+      "desc": "Run a used car dealership. You know the asking price, but the car’s true value stays hidden. Pay for an inspection or trust your estimate at the negotiating table?",
+      "notes": {
+        "label": "Negotiation design and mobile screens",
+        "text": "The player sees an estimate. Paying for an inspection narrows the uncertainty and takes money out of the dealership’s budget. The listing, report and offer screen show how the decision plays out. These screens are from the Turkish edition.",
+        "screens": [
+          "Dealership",
+          "Negotiation",
+          "Inspection"
+        ]
+      }
     },
     "decoy": {
       "title": "Decoy",
@@ -200,7 +229,7 @@
     },
     "unichain": {
       "title": "Unichain Blockchain Monitoring Chain",
-      "desc": "A system for tracking blockchain transactions."
+      "desc": "A web tool for tracking blockchain transactions in real time."
     },
     "metroray": {
       "title": "Metroray",
@@ -209,29 +238,53 @@
     "erafront": {
       "title": "Erafront",
       "desc": "A single-screen strategy game where you produce units and defend your base across five ages. Built on a tech tree running from the stone age to the future, auto-advancing units and an age-up economy. Made with Delphi and FireMonkey for Windows."
+    },
+    "beglobal": {
+      "title": "Be Global Packaging",
+      "desc": "A packaging catalogue in seven languages. Visitors can choose materials and formats for their product and request a quote."
+    },
+    "mobileKit": {
+      "title": "Ardeko Mobile Kit",
+      "desc": "I moved the recurring iOS and Android build steps for my mobile games into shared GitHub Actions templates."
+    },
+    "boya": {
+      "title": "Boya Ligi",
+      "desc": "A live-stream arena prototype where viewers join colour teams. The match simulation runs separately from the paint and particles rendered with WebGPU."
+    },
+    "koncolos": {
+      "title": "Koncolos",
+      "desc": "A psychological co-op horror game for 2–6 players, inspired by Turkish mythology. You’re finding your way through Ayazlı together. Can your friends see the figure in your flashlight?"
     }
   },
   "work": {
-    "eyebrow": "Selected work",
+    "eyebrow": "Portfolio",
     "titleLead": "Featured",
     "titleAccent": "projects",
-    "lede": "On the App Store, Google Play, itch.io or right in the browser — all live, all ready to try."
+    "lede": "A negotiation simulator for mobile and a co-op horror game for PC, followed by my work in software and R&D.",
+    "art": "Concept art",
+    "cta": "Explore Koncolos",
+    "apps": "Applications, web and R&D",
+    "games": "More games",
+    "archive": "See all projects"
   },
   "gallery": {
-    "eyebrow": "",
+    "eyebrow": "Web archive",
     "titleLead": "",
-    "titleAccent": "Archive",
-    "lede": ""
+    "titleAccent": "Websites",
+    "lede": "Product catalogues, my studio and personal work. Select a preview to open the site."
   },
   "journey": {
     "eyebrow": "Timeline",
     "titleLead": "Everything",
     "titleAccent": "so far",
-    "lede": "{n} projects since 2023 — games, apps and client work.",
+    "lede": "Explore {n} projects across games, apps, web and R&D by date and technology.",
     "filterLabel": "Filter by category",
     "all": "All",
     "expandAll": "Expand all",
-    "collapseAll": "Collapse all"
+    "collapseAll": "Collapse all",
+    "undated": "Undated",
+    "search": "Search projects or technologies",
+    "results": "projects found"
   },
   "notFound": {
     "title": "Nothing here",
@@ -343,10 +396,10 @@
     }
   },
   "studio": {
-    "eyebrow": "Indie game studio",
-    "tagline": "The studio behind Torpidodan, Legend of Rey, Switch Master: Railway, Rushville, and Skyline Swinger.",
+    "eyebrow": "Independent game studio",
+    "tagline": "I founded Ardeko Studios in Istanbul to make independent games. My work ranges from mobile puzzles and browser games to multiplayer experiences for PC.",
     "cta": "Visit the studio",
-    "press": "PRESS START",
+    "press": "VISIT STUDIO",
     "games": "The studio's games",
     "dioramaAlt": "Isometric workroom of Ardeko Studios: two monitors, an arcade cabinet and a model railway; a drone, diving mask, ice skates and football on the shelf."
   },

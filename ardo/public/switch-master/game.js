@@ -1,3 +1,4 @@
+/* global Phaser */
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
 // Yetersiz para — 3'lü "bıp bıp bıp" pattern (her bip ~75ms, arada ~110ms boşluk)
@@ -109,11 +110,7 @@ function loadScores() {
 
             let delay = index * 0.1;
             let rankClass = index === 0 ? 'rank-first' : index === 1 ? 'rank-second' : index === 2 ? 'rank-third' : '';
-<<<<<<< HEAD
-            
-=======
 
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
             mainListHTML += `
             <li class="score-item ${rankClass}" style="animation-delay: ${delay}s">
                 <div class="score-rank">#${index + 1}</div>
@@ -144,11 +141,7 @@ window.closeHighScores = function() {
     document.getElementById("startScreen").classList.remove("hidden");
 };
 
-<<<<<<< HEAD
-function submitScoreAndReturn() {
-=======
 window.submitScoreAndReturn = function() {
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     const nameInput = document.getElementById("playerNameInput");
     const name = nameInput ? nameInput.value.trim() : "";
     if (name !== "") {
@@ -160,10 +153,10 @@ window.submitScoreAndReturn = function() {
             })
         }).then(() => {
             loadScores();
-            returnToMenu();
+            window.returnToMenu();
         }).catch(err => console.error(err));
     } else {
-        returnToMenu();
+        window.returnToMenu();
     }
 }
 let globalVolume = parseFloat(localStorage.getItem('sm_volume'));
@@ -386,7 +379,7 @@ const Carousel = {
         inst.startX = e.clientX;
         inst.startAngle = parseFloat(inst.rotor.style.getPropertyValue('--rotor-angle')) || (-inst.index * inst.step);
         inst.rotor.classList.add('dragging');
-        try { inst.rotor.setPointerCapture(e.pointerId); } catch (_) {}
+        try { inst.rotor.setPointerCapture(e.pointerId); } catch { /* Pointer capture is optional. */ }
     },
 
     onMove(key, e) {
@@ -405,7 +398,7 @@ const Carousel = {
         if (!inst || !inst.isDragging) return;
         inst.isDragging = false;
         inst.rotor.classList.remove('dragging');
-        try { inst.rotor.releasePointerCapture(e.pointerId); } catch (_) {}
+        try { inst.rotor.releasePointerCapture(e.pointerId); } catch { /* Pointer capture is optional. */ }
 
         const cur = parseFloat(inst.rotor.style.getPropertyValue('--rotor-angle')) || 0;
         const nearestIdx = Math.round(-cur / inst.step);
@@ -421,7 +414,7 @@ const Carousel = {
 window.openMarket = function() {
     document.getElementById("startScreen").classList.add("hidden");
     document.getElementById("marketScreen").classList.remove("hidden");
-    updateMarketUI();
+    window.updateMarketUI();
     // Karuselleri hidden tab dahil başlat — DOM yerleşimi bittikten sonra
     requestAnimationFrame(() => {
         Carousel.init('trains');
@@ -493,10 +486,6 @@ window.closeStoryMenu = function() {
     document.getElementById("startScreen").classList.remove("hidden");
 };
 
-<<<<<<< HEAD
-window.buyNitro = function() {
-    if (totalCoins >= 800 && !trainUpgrades['nitro_system']) {
-=======
 function triggerInsufficientFunds() {
     let balanceDiv = document.querySelector('.market-balance');
     if (balanceDiv) {
@@ -515,19 +504,11 @@ window.buyNitro = function() {
     if (trainUpgrades['nitro_system']) return false;
 
     if (totalCoins >= 800) {
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
         totalCoins -= 800;
         trainUpgrades['nitro_system'] = true;
         saveMarketData();
-        updateMarketUI();
+        window.updateMarketUI();
         return true;
-<<<<<<< HEAD
-    }
-    return false;
-};
-
-function updateMarketUI() {
-=======
     } else {
         triggerInsufficientFunds();
         return false;
@@ -541,7 +522,7 @@ window.buyTrain = function(trainId, price) {
         totalCoins -= price;
         ownedTrains.push(trainId);
         saveMarketData();
-        updateMarketUI();
+        window.updateMarketUI();
         return true;
     } else {
         triggerInsufficientFunds();
@@ -563,13 +544,12 @@ window.buyUpgrade = function(trainId, price) {
     totalCoins -= price;
     trainUpgrades[upgradeKey] = true;
     saveMarketData();
-    updateMarketUI();
+    window.updateMarketUI();
     return true;
 }
 
 // --- market kodunun tamamı ---
 window.updateMarketUI = function() {
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     let mD = document.getElementById("marketCoinDisplay");
     if (mD) mD.innerText = totalCoins;
 
@@ -578,7 +558,7 @@ window.updateMarketUI = function() {
         if (!btn) return;
         btn.disabled = false;
         btn.style.border = "none";
-        
+
         if (isSelected) {
             btn.innerText = "SEÇİLDİ";
             btn.style.background = "#ff6600";
@@ -629,51 +609,6 @@ window.updateMarketUI = function() {
 
     setBtnState("#card-speedster button", activeTrain === 'speedster', ownedTrains.includes('speedster'), "3000");
     setBtnState("#card-armored button", activeTrain === 'armored', ownedTrains.includes('armored'), "5000");
-<<<<<<< HEAD
-    setBtnState("#tab-trains .item-card:nth-child(1) button", activeTrain === 'classic', true, "");
-
-    let upCls = document.querySelector("#upgrade-classic button");
-    if (upCls) {
-        if (trainUpgrades['classic_brake']) {
-            upCls.innerText = "AKTİF";
-            upCls.disabled = true;
-            upCls.style.background = "transparent";
-            upCls.style.color = "#888";
-            upCls.style.border = "1px solid #555";
-        } else {
-            upCls.innerText = "2000 💰";
-            upCls.disabled = false;
-        }
-    }
-
-    let upSpd = document.querySelector("#upgrade-speedster button");
-    if (upSpd) {
-        if (trainUpgrades['speedster_brake']) {
-            upSpd.innerText = "AKTİF";
-            upSpd.disabled = true;
-            upSpd.style.background = "transparent";
-            upSpd.style.color = "#888";
-            upSpd.style.border = "1px solid #555";
-        } else {
-            upSpd.innerText = "2500 💰";
-            upSpd.disabled = false;
-        }
-    }
-
-    let upNit = document.querySelector("#upgrade-nitro button");
-    if (upNit) {
-        if (trainUpgrades['nitro_system']) {
-            upNit.innerText = "AKTİF";
-            upNit.disabled = true;
-            upNit.style.background = "transparent";
-            upNit.style.color = "#888";
-            upNit.style.border = "1px solid #555";
-        } else {
-            upNit.innerText = "800 💰";
-            upNit.disabled = false;
-        }
-    }
-=======
     setBtnState("#card-devoria button", activeTrain === 'devoria', ownedTrains.includes('devoria'), "10000");
     setBtnState("#card-tsunami button", activeTrain === 'tsunami', ownedTrains.includes('tsunami'), "6000");
     setBtnState("#card-cyber button", activeTrain === 'cyber', ownedTrains.includes('cyber'), "7500");
@@ -682,7 +617,6 @@ window.updateMarketUI = function() {
     setupUpgradeBtn("#upgrade-classic", trainUpgrades['classic_brake'], "2000");
     setupUpgradeBtn("#upgrade-speedster", trainUpgrades['speedster_brake'], "2500");
     setupUpgradeBtn("#upgrade-nitro", trainUpgrades['nitro_system'], "800");
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
 }
 
 window.selectTrain = function(trainId) {
@@ -690,7 +624,7 @@ window.selectTrain = function(trainId) {
         activeTrain = trainId;
         saveMarketData();
         applyTrainVisuals();
-        updateMarketUI();
+        window.updateMarketUI();
         return true;
     }
     return false;
@@ -715,11 +649,7 @@ window.pauseGame = function(e) {
     isPaused = true;
     storyPauseStart = Date.now();
     game.scene.pause('PlayScene');
-<<<<<<< HEAD
-    if (gameScene && gameScene.playerTrainSnd) gameScene.playerTrainSnd.pause(); 
-=======
     if (gameScene && gameScene.playerTrainSnd) gameScene.playerTrainSnd.pause();
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     document.getElementById("pauseScreen").classList.remove("hidden");
     document.getElementById("pauseBtn").classList.add("hidden");
 }
@@ -735,11 +665,7 @@ window.resumeGame = function(e) {
         storyPauseStart = 0;
     }
     game.scene.resume('PlayScene');
-<<<<<<< HEAD
-    if (gameScene && gameScene.playerTrainSnd) gameScene.playerTrainSnd.resume(); 
-=======
     if (gameScene && gameScene.playerTrainSnd) gameScene.playerTrainSnd.resume();
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     document.getElementById("pauseScreen").classList.add("hidden");
     document.getElementById("pauseBtn").classList.remove("hidden");
 }
@@ -747,7 +673,7 @@ window.resumeGame = function(e) {
 window.quitToMenuFromPause = function(e) {
     if (e) e.stopPropagation();
     // Pause durumunu doğrudan toparla — resumeGame() çağırmak pause butonunu
-    // bir an görünür yapıp returnToMenu'nün tekrar gizlemesine yol açıyordu.
+    // bir an görünür yapıp window.returnToMenu'nün tekrar gizlemesine yol açıyordu.
     if (isPaused) {
         isPaused = false;
         storyPauseStart = 0;
@@ -755,7 +681,7 @@ window.quitToMenuFromPause = function(e) {
         if (gameScene && gameScene.playerTrainSnd) gameScene.playerTrainSnd.resume();
         document.getElementById("pauseScreen").classList.add("hidden");
     }
-    returnToMenu();
+    window.returnToMenu();
 }
 
 function showFloatingText(x, y, message, colorStr) {
@@ -778,15 +704,11 @@ function showFloatingText(x, y, message, colorStr) {
 }
 
 let train, graphics, scoreText, phaseText, vagonText, obstacles;
-let switchBase, switchHandle, headlight, headlineCore, farGlow;
+let switchHandle, headlight, headlineCore, farGlow;
 let itemGraphic, itemType = 0;
-<<<<<<< HEAD
-let trainShieldCircle, backgroundGroup, bulldozerAura, midgroundGroup; 
-=======
-let trainShieldCircle, backgroundGroup, bulldozerAura, midgroundGroup;
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
+let trainShieldCircle, bulldozerAura;
 let farMountains, midTrees, solidGround;
-let brakeBtnObj, brakeBtnText, brakeBarBg, brakeBarFill;
+let brakeBtnObj, brakeBtnText, brakeBarFill;
 let isBraking = false, brakeHeat = 0, brakeCooldown = false, chillTimer = 0;
 let nitroBtnObj, nitroBtnText, nitroBarBg, nitroBarFill;
 let isNitro = false, nitroHeat = 0, nitroCooldown = false;
@@ -795,11 +717,8 @@ let phase = 1, currentPath, pathIndex = 0;
 let baseSpeed = 2.5, speed = baseSpeed, maxSpeed = 12;
 let switchState = 0, correctPathIndex = 0, lockedChoice = null;
 let score = 0, isGameOver = false, gameStarted = false, hasShield = false;
-<<<<<<< HEAD
-=======
 let localBestScore = parseInt(localStorage.getItem('sm_bestScore')) || 0;
 let targetRecord = 0, isRecordBroken = false;
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
 let bulldozerTimer = 0;
 let pulse = 0, currentAngle = 0;
 let smokeParticles = [], sparkParticles = [], explosionParticles = [], nitroParticles = [];
@@ -822,7 +741,6 @@ let cyberDriftParts   = [];
 let tunnelsBack, tunnelsFront;
 let isStoryMode2 = false;
 let story2Progress = 0;
-let story2Phase = 0;
 let story2EventsFired = {};
 let story2BrakeOverheat = false;
 let brakeBlastPenaltyTimer = 0;
@@ -865,8 +783,6 @@ function applyTrainVisuals() {
 
 function create() {
     gameScene = this;
-<<<<<<< HEAD
-=======
     let gw = this.cameras.main.width;
 
     p1Top[3].x = gw + 50;
@@ -874,7 +790,6 @@ function create() {
     p2Top[3].x = gw + 50;
     p2Mid[3].x = gw + 50;
     p2Bot[3].x = gw + 50;
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     if (typeof globalVolume !== 'undefined') {
         gameScene.sound.volume = globalVolume;
     }
@@ -1190,7 +1105,7 @@ function create() {
     train.add([...devoriaTrainGroup, ...tsunamiTrainGroup, ...cyberTrainGroup]);
     applyTrainVisuals();
 
-    switchBase = this.add.rectangle(300, 300, 14, 60, 0x555555).setDepth(6);
+    this.add.rectangle(300, 300, 14, 60, 0x555555).setDepth(6);
     switchHandle = this.add.circle(300, 280, 10, 0xff0000).setStrokeStyle(1, 0x000).setDepth(7);
    scoreText = this.add.text(30, 25, "🏆 0", {
         fontFamily: "'Poppins', sans-serif",
@@ -1216,19 +1131,8 @@ function create() {
     phaseText.setVisible(false);
     vagonText = this.add.text(gw/2, 200, "🚂 YENİ VAGON EKLENDİ 🚂", { fontSize: "32px", fill: "#00ffff", fontStyle: "bold", align: "center", stroke: "#000", strokeThickness: 6 }).setOrigin(0.5).setDepth(100);
     vagonText.setVisible(false);
-<<<<<<< HEAD
-    
-    brakeBarBg = this.add.rectangle(900, 490, 120, 15, 0x222222).setOrigin(0.5).setStrokeStyle(2, 0xffffff).setDepth(100);
-    brakeBarFill = this.add.rectangle(840, 490, 0, 15, 0xffeb3b).setOrigin(0, 0.5).setDepth(100);
 
-    nitroBarBg = this.add.rectangle(100, 490, 120, 15, 0x222222).setOrigin(0.5).setStrokeStyle(2, 0xffffff).setDepth(100);
-    nitroBarFill = this.add.rectangle(40, 490, 0, 15, 0x00ccff).setOrigin(0, 0.5).setDepth(100);
-    nitroBarBg.setVisible(false);
-    nitroBarFill.setVisible(false);
-
-=======
-
-    brakeBarBg = this.add.rectangle(gw - 100, 490, 120, 15, 0x222222).setOrigin(0.5).setStrokeStyle(2, 0xffffff).setDepth(100);
+    this.add.rectangle(gw - 100, 490, 120, 15, 0x222222).setOrigin(0.5).setStrokeStyle(2, 0xffffff).setDepth(100);
     brakeBarFill = this.add.rectangle(gw - 160, 490, 0, 15, 0xffeb3b).setOrigin(0, 0.5).setDepth(100);
 
     nitroBarBg = this.add.rectangle(100, 490, 120, 15, 0x222222).setOrigin(0.5).setStrokeStyle(2, 0xffffff).setDepth(100);
@@ -1236,7 +1140,6 @@ function create() {
     nitroBarBg.setVisible(false);
     nitroBarFill.setVisible(false);
 
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     let btnGraphics = this.make.graphics({ x: 0, y: 0, add: false });
     btnGraphics.fillStyle(0x1a1a1a, 0.8);
     btnGraphics.fillRoundedRect(0, 0, 140, 60, 30);
@@ -1275,18 +1178,6 @@ function create() {
     btnGraphics.strokeRoundedRect(0, 0, 140, 60, 30);
     btnGraphics.generateTexture('btnNitroCooldown', 140, 60);
 
-<<<<<<< HEAD
-    brakeBtnObj = this.add.image(900, 540, 'btnIdle').setInteractive().setDepth(100);
-    brakeBtnText = this.add.text(900, 540, "FREN", { 
-    fontFamily: 'system-ui, -apple-system, sans-serif', 
-    fontSize: '20px', fontStyle: 'bold', color: '#ff3333', letterSpacing: 2 
-    }).setOrigin(0.5).setDepth(100);
-
-    nitroBtnObj = this.add.image(100, 540, 'btnNitroIdle').setInteractive().setDepth(100);
-    nitroBtnText = this.add.text(100, 540, "NİTRO", { 
-        fontFamily: 'system-ui, -apple-system, sans-serif', 
-        fontSize: '20px', fontStyle: 'bold', color: '#00ccff', letterSpacing: 2 
-=======
     brakeBtnObj = this.add.image(gw - 100, 540, 'btnIdle').setInteractive().setDepth(100);
     brakeBtnText = this.add.text(gw - 100, 540, "FREN", {
     fontFamily: 'system-ui, -apple-system, sans-serif',
@@ -1297,14 +1188,13 @@ function create() {
     nitroBtnText = this.add.text(100, 540, "NİTRO", {
         fontFamily: 'system-ui, -apple-system, sans-serif',
         fontSize: '20px', fontStyle: 'bold', color: '#00ccff', letterSpacing: 2
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     }).setOrigin(0.5).setDepth(100);
     nitroBtnObj.setVisible(false);
     nitroBtnText.setVisible(false);
 
     this.input.addPointer(3);
 
-    brakeBtnObj.on('pointerdown', (pointer) => {
+    brakeBtnObj.on('pointerdown', () => {
         if (!brakeCooldown && gameStarted && !isGameOver && !isPaused) {
             isBraking = true;
             brakeBtnObj.setTexture('btnDown');
@@ -1327,7 +1217,7 @@ function create() {
     brakeBtnObj.on('pointerup', stopBraking);
     brakeBtnObj.on('pointerout', stopBraking);
 
-    nitroBtnObj.on('pointerdown', (pointer) => {
+    nitroBtnObj.on('pointerdown', () => {
         if (!nitroCooldown && gameStarted && !isGameOver && !isPaused && trainUpgrades['nitro_system']) {
             isNitro = true;
             nitroBtnObj.setTexture('btnNitroDown');
@@ -1418,31 +1308,14 @@ function setNewCorrectPath() {
         correctPathIndex = Math.floor(Math.random() * 3);
     }
 
-    if (typeof refreshTunnels === 'function') {
-        refreshTunnels();
+    if (typeof window.refreshTunnels === 'function') {
+        window.refreshTunnels();
     }
 }
 
-<<<<<<< HEAD
-function handleCollision(obs) {
-    if (obs.sound) obs.sound.stop();
-    if (bulldozerTimer > 0) {
-        playSound('explosion');
-        if (navigator.vibrate) navigator.vibrate(50);
-        showFloatingText(obs.x, obs.y - 40, "PARÇALANDI! +5", "#ff4400");
-        createExplosion(obs.x, obs.y);
-        obs.destroy();
-        score += 5;
-        if (scoreText) scoreText.setText("Skor: " + score);
-        gameScene.cameras.main.shake(100, 0.01);
-        return;
-    }
-    
-=======
 // Çarpışma absorbsiyon mantığı — kalkan/zırh/devoria/gameover branching'i tek noktadan.
 // Döndürür: 'shield' | 'armored' | 'devoria' | 'gameover'
 function absorbHit() {
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     if (hasShield) {
         playSound('shield_break');
         if (navigator.vibrate) navigator.vibrate(100);
@@ -1598,15 +1471,6 @@ function updateNitroFlames() {
 
 function update() {
     if (!gameStarted || isGameOver || isPaused) return;
-<<<<<<< HEAD
-    
-
-    if (gameScene && gameScene.playerTrainSnd && gameScene.playerTrainSnd.isPlaying) {
-        let pitchRate = 0.6 + (speed / maxSpeed) * 0.8; 
-        gameScene.playerTrainSnd.setRate(pitchRate);
-    }
-
-=======
 
     if (isLevelComplete) {
         speed -= 0.08 * gameTime.scale;
@@ -1658,7 +1522,6 @@ if (isStoryMode2 && brakeBlastPenaltyTimer > 0) {
 
     let targetZoom = 1.0 - (0.15 * (speed / maxSpeed));
     gameScene.cameras.main.zoom += (targetZoom - gameScene.cameras.main.zoom) * 0.05 * gameTime.scale;
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
 
     farMountains.tilePositionX += 0.1 * (speed / baseSpeed) * gameTime.scale;
     midTrees.tilePositionX += 0.5 * (speed / baseSpeed) * gameTime.scale;
@@ -1748,20 +1611,12 @@ if (isStoryMode2 && brakeBlastPenaltyTimer > 0) {
 
         if (bulldozerTimer <= 0) {
             bulldozerTimer = 0;
-<<<<<<< HEAD
-            bulldozerAura.setVisible(false); 
-        }
-    }
-
-    let baseHeatRate = 1.5;
-=======
             bulldozerAura.setVisible(false);
         }
     }
 
    let baseHeatRate = 1.5;
    if (activeTrain === 'tsunami') baseHeatRate *= 0.38;
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     let upgradeKey = activeTrain + "_brake";
     if (driftBoostTimer > 0 && activeTrain === 'cyber') {
         driftBoostTimer -= gameTime.scale;
@@ -1809,40 +1664,6 @@ if (isStoryMode2 && brakeBlastPenaltyTimer > 0) {
             brakeBtnText.setScale(1);
             brakeBtnText.setText("AŞIRI ISI");
             brakeBtnText.setColor('#888888');
-<<<<<<< HEAD
-            playSound('shield_break');
-        }
-    } else if (isNitro && trainUpgrades['nitro_system']) {
-        let tSpeed = baseSpeed + (score * 0.2) + 6.0;
-        if (activeTrain === 'speedster') tSpeed += 2;
-        speed = Math.min(maxSpeed + 4, tSpeed);
-        nitroHeat += (2.2 * gameTime.scale);
-        spawnNitroFlames();
-        if (nitroHeat >= 100) {
-            nitroHeat = 100;
-            isNitro = false;
-            nitroCooldown = true;
-            nitroBtnObj.setTexture('btnNitroCooldown');
-            nitroBtnObj.setScale(1);
-            nitroBtnText.setScale(1);
-            nitroBtnText.setText("AŞIRI ISI");
-            nitroBtnText.setColor('#888888');
-            playSound('shield_break');
-        }
-    } else if (chillTimer > 0) {
-        chillTimer -= gameTime.scale;
-        let targetSpeed = 1.2;
-        speed += (targetSpeed - speed) * 0.1 * gameTime.scale;
-        if (brakeHeat > 0) {
-            brakeHeat -= (1.5 * gameTime.scale);
-            if (brakeHeat <= 0) {
-                brakeHeat = 0;
-                brakeCooldown = false;
-                brakeBtnObj.setTexture('btnIdle');
-                brakeBtnText.setText("FREN");
-                brakeBtnText.setColor('#ff3333');
-            }
-=======
             playSound('shield_break');
         }
     } else if (isNitro && trainUpgrades['nitro_system']) {
@@ -1865,7 +1686,6 @@ if (isStoryMode2 && brakeBlastPenaltyTimer > 0) {
             nitroBtnText.setText("AŞIRI ISI");
             nitroBtnText.setColor('#888888');
             playSound('shield_break');
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
         }
     } else {
 
@@ -1886,11 +1706,7 @@ if (isStoryMode2 && brakeBlastPenaltyTimer > 0) {
         }
     }
 
-<<<<<<< HEAD
-    if (!isNitro && nitroHeat > 0) {
-=======
     if (!isNitro && nitroHeat > 0 && chillTimer <= 0) {
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
         nitroHeat -= (1.2 * gameTime.scale);
         if (nitroHeat <= 0) {
             nitroHeat = 0;
@@ -1912,12 +1728,7 @@ if (isStoryMode2 && brakeBlastPenaltyTimer > 0) {
         else if (nitroHeat > 50) nitroBarFill.fillColor = 0x0066ff;
         else nitroBarFill.fillColor = 0x00ccff;
     }
-<<<<<<< HEAD
-
-    if (itemGraphic.visible) {
-=======
 if (itemGraphic.visible) {
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
         itemGraphic.scale = 1 + Math.sin(pulse * 4) * 0.1;
         let cx = itemGraphic.x - train.x;
         let cy = itemGraphic.y - train.y;
@@ -1942,11 +1753,6 @@ if (itemGraphic.visible) {
                 brakeHeat = 0;
                 nitroHeat = 0;
                 brakeCooldown = false;
-<<<<<<< HEAD
-                brakeBtnObj.setTexture('btnIdle');
-                brakeBtnText.setText("FREN");
-                brakeBtnText.setColor('#ff3333');
-=======
                 nitroCooldown = false;
                 brakeBtnObj.setTexture('btnIdle');
                 brakeBtnText.setText("FREN");
@@ -1956,7 +1762,6 @@ if (itemGraphic.visible) {
                     nitroBtnText.setText("NİTRO");
                     nitroBtnText.setColor('#00ccff');
                 }
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
                 playSound('ice');
                 gameScene.cameras.main.flash(300, 0, 255, 255);
             } else if (itemType === 3) {
@@ -1965,13 +1770,8 @@ if (itemGraphic.visible) {
                 playSound('shield');
             } else if (itemType === 4) {
                 showFloatingText(train.x, train.y - 40, "BULDOZER! PARÇALA +5", "#ff4400");
-<<<<<<< HEAD
-                bulldozerTimer = 480; 
-                bulldozerAura.setVisible(true); 
-=======
                 bulldozerTimer = 480;
                 bulldozerAura.setVisible(true);
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
                 playSound('explosion');
                 gameScene.cameras.main.shake(300, 0.02);
             }
@@ -1984,8 +1784,6 @@ if (itemGraphic.visible) {
     updateSparks();
     updateExplosions();
     updateNitroFlames();
-<<<<<<< HEAD
-=======
     if (activeTrain === 'devoria' && gameStarted && !isGameOver) {
         spawnDevoriaEmber();
         updateDevoriaEmbers();
@@ -1995,7 +1793,6 @@ if (itemGraphic.visible) {
         }
     }
     if (activeTrain === 'cyber') updateCyberDriftParts();
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     let target = currentPath[pathIndex];
     let dx = target.x - train.x;
     let dy = target.y - train.y;
@@ -2131,11 +1928,7 @@ if (itemGraphic.visible) {
  obstacles.getChildren().forEach(obs => {
         obs.x -= (4 + (score * 0.05)) * gameTime.scale;
         if (obs.x < -100) {
-<<<<<<< HEAD
-            if (obs.sound) obs.sound.stop(); 
-=======
             if (obs.sound) obs.sound.stop();
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
             obs.destroy();
         }
         spawnBlackSmoke(obs.x, obs.y);
@@ -2169,10 +1962,6 @@ function spawnObstacle() {
         let percin1 = gameScene.add.circle(-12, -4, 1.5, 0x000000).setAlpha(0.5);
         let percin2 = gameScene.add.circle(12, -4, 1.5, 0x000000).setAlpha(0.5);
         obsContainer.add([cBaseL, cBaseU, cCoal, w1, w2, percin1, percin2]);
-<<<<<<< HEAD
-        
-=======
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
 
         if (gameScene && gameScene.sound) {
             let obsSnd = gameScene.sound.add('snd_rogue', { loop: true, volume: 0.4 });
@@ -2180,10 +1969,6 @@ function spawnObstacle() {
             obsContainer.sound = obsSnd;
         }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
         obstacles.add(obsContainer);
     }
 }
@@ -2450,13 +2235,10 @@ function resetTrain(isFullReset = false) {
         document.body.style.backgroundColor = "#87CEEB";
         if (gameScene) gameScene.cameras.main.setBackgroundColor('#87CEEB');
 
-<<<<<<< HEAD
-=======
         if (farMountains) farMountains.clearTint();
         if (midTrees) midTrees.clearTint();
         if (solidGround) solidGround.fillColor = 0x114a24;
 
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
         if (activeTrain === 'armored') {
             shieldDurability = 2;
         } else {
@@ -2471,13 +2253,8 @@ function resetTrain(isFullReset = false) {
         syncDevoriaHUD();
         hasShield = false;
         bulldozerTimer = 0;
-<<<<<<< HEAD
-        if (bulldozerAura) bulldozerAura.setVisible(false); 
-        
-=======
         if (bulldozerAura) bulldozerAura.setVisible(false);
 
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
         currentSkyPhase = 1;
         if (gameScene.overlaySunset) gameScene.overlaySunset.setAlpha(0);
         if (gameScene.overlayNight) gameScene.overlayNight.setAlpha(0);
@@ -2528,11 +2305,7 @@ function manageTrainSounds() {
     gameScene.playerTrainSnd.play();
 }
 
-<<<<<<< HEAD
-function startEndlessMode() {
-=======
 window.startEndlessMode = function() {
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     if (audioCtx.state === 'suspended') audioCtx.resume();
     document.getElementById("startScreen").classList.add("hidden");
     document.getElementById("pauseBtn").classList.remove("hidden");
@@ -2542,9 +2315,6 @@ window.startEndlessMode = function() {
     isRecordBroken = false;
     resetTrain(true);
     setNewCorrectPath();
-<<<<<<< HEAD
-    manageTrainSounds(); 
-=======
     manageTrainSounds();
 }
 
@@ -2570,7 +2340,6 @@ window.startStoryMode = function() {
         progressText.setVisible(true);
         scoreText.setVisible(false);
     });
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
 }
 
 function triggerGameOver() {
@@ -2714,13 +2483,8 @@ window.returnToMenu = function() {
     if (nitroBarBg) nitroBarBg.setVisible(false);
     if (nitroBarFill) nitroBarFill.setVisible(false);
 
-<<<<<<< HEAD
-    scoreText.setText("Skor: 0");
-    scoreText.setColor("#ffaa00");
-=======
     scoreText.setText("🏆 0");
     scoreText.setColor("#ffffff");
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     phaseText.setVisible(false);
     itemGraphic.setVisible(false);
     itemType = 0;
@@ -2744,7 +2508,6 @@ window.returnToMenu = function() {
     isStoryMode = false;
     isStoryMode2 = false;
     story2Progress = 0;
-    story2Phase = 0;
     story2EventsFired = {};
     story2BrakeOverheat = false;
     brakeBlastPenaltyTimer = 0;
@@ -2769,25 +2532,11 @@ function preload() {
 const PlayScene = {
     key: 'PlayScene',
     preload: preload,
-<<<<<<< HEAD
-    create: create, 
-    update: update  
-};
-
-const StoryScene = {
-    key: 'StoryScene',
-    create: function() {
-        this.add.text(400, 300, "MACERA MODU - BÖLÜM 1", { fontSize: '32px', fill: '#fff' }).setOrigin(0.5);
-    },
-    update: function() {}
-};
-=======
     create: create,
     update: update
 };
 
 let gameWidth = Math.max(1000, window.innerWidth * (600 / window.innerHeight));
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
 
 const config = {
     type: Phaser.AUTO,
@@ -2805,11 +2554,7 @@ const config = {
             debug: false
         }
     },
-<<<<<<< HEAD
-    scene: [PlayScene, StoryScene], 
-=======
     scene: [PlayScene],
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     fps: {
         target: 60,
         forceSetTimeOut: true
@@ -2836,7 +2581,7 @@ function syncDevoriaHUD() {
         hud.classList.add('hidden');
     }
 }
- 
+
 function triggerOrbLoss(lostIndex) {
     let orb = document.getElementById('dlOrb' + lostIndex);
     if (!orb) return;
@@ -2847,7 +2592,7 @@ function triggerOrbLoss(lostIndex) {
         orb.classList.add('dl-orb-spent');
     }, 550);
 }
- 
+
 function spawnDevoriaEmber() {
     if (Math.random() > 0.45) return;
     devoriaEmbers.push({
@@ -2860,7 +2605,7 @@ function spawnDevoriaEmber() {
         color: [0xff4400, 0xff7700, 0xffaa00, 0xff2200][Math.floor(Math.random() * 4)]
     });
 }
- 
+
 function updateDevoriaEmbers() {
     for (let i = devoriaEmbers.length - 1; i >= 0; i--) {
         let p = devoriaEmbers[i];
@@ -2874,7 +2619,7 @@ function updateDevoriaEmbers() {
         if (p.alpha <= 0 || p.size <= 0) devoriaEmbers.splice(i, 1);
     }
 }
- 
+
 function createDevoriaExplosion(x, y) {
     for (let i = 0; i < 28; i++) {
         explosionParticles.push({
@@ -2887,7 +2632,7 @@ function createDevoriaExplosion(x, y) {
         });
     }
 }
- 
+
 function spawnCyberDriftParts() {
     if (Math.random() > 0.55) return;
     for (let i = 0; i < 3; i++) {
@@ -2903,7 +2648,7 @@ function spawnCyberDriftParts() {
         });
     }
 }
- 
+
 function updateCyberDriftParts() {
     for (let i = cyberDriftParts.length - 1; i >= 0; i--) {
         let p = cyberDriftParts[i];
@@ -2917,52 +2662,33 @@ function updateCyberDriftParts() {
     }
 }
 
-function initPhaserGame() {
+window.initPhaserGame = function() {
     if (!game) {
         game = new Phaser.Game(config);
     }
 }
-<<<<<<< HEAD
-
-=======
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
 let menuHeat = 0;
 const maxHeat = 100;
 
 window.clickMenuTitle = function() {
-<<<<<<< HEAD
-    menuHeat = Math.min(maxHeat, menuHeat + 15);
-    
-=======
     let today = new Date().toDateString();
     let easterEggClaimed = localStorage.getItem('sm_easterEggDate') === today;
 
     menuHeat = Math.min(maxHeat, menuHeat + 20);
 
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     const title = document.getElementById('menuMainTitle');
     if (!title) return;
 
     const rect = title.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
-<<<<<<< HEAD
-    const centerY = rect.top + rect.height / 2;
-
-    const sparkCount = Math.floor(menuHeat / 4) + 15; 
-=======
 
     const sparkCount = Math.floor(menuHeat / 5) + 5;
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     for (let i = 0; i < sparkCount; i++) {
         createMenuSpark(centerX, rect.bottom - 5);
     }
 
     if (menuHeat > 50) {
         createMenuSteam(centerX + (Math.random() - 0.5) * rect.width, rect.top);
-<<<<<<< HEAD
-        if (navigator.vibrate) navigator.vibrate(25);
-    }
-=======
         if (navigator.vibrate) navigator.vibrate(20);
     }
 
@@ -2996,17 +2722,12 @@ function showSecretText(x, y, text) {
     el.innerText = text;
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 2500);
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
 }
 
 function createMenuSpark(x, y) {
     const spark = document.createElement('div');
     spark.className = 'menu-spark';
-<<<<<<< HEAD
-    
-=======
 
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     if (menuHeat > 75) {
         spark.classList.add('super-spark');
     }
@@ -3014,13 +2735,8 @@ function createMenuSpark(x, y) {
     spark.style.left = x + 'px';
     spark.style.top = y + 'px';
 
-<<<<<<< HEAD
-    const dx = (Math.random() - 0.5) * 380 + 'px'; 
-    const dy = (Math.random() - 0.6) * 220 - 60 + 'px'; 
-=======
     const dx = (Math.random() - 0.5) * 380 + 'px';
     const dy = (Math.random() - 0.6) * 220 - 60 + 'px';
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     spark.style.setProperty('--dx', dx);
     spark.style.setProperty('--dy', dy);
 
@@ -3031,13 +2747,8 @@ function createMenuSpark(x, y) {
 function createMenuSteam(x, y) {
     const steam = document.createElement('div');
     steam.className = 'menu-steam';
-<<<<<<< HEAD
-    
-    const size = (Math.floor(Math.random() * 16) + 20) + 'px'; 
-=======
 
     const size = (Math.floor(Math.random() * 16) + 20) + 'px';
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     steam.style.width = size;
     steam.style.height = size;
     steam.style.left = x + 'px';
@@ -3053,19 +2764,11 @@ function createMenuSteam(x, y) {
 function createAmbientSmoke(x, y, rectWidth) {
     const smoke = document.createElement('div');
     smoke.className = 'menu-smoke-ambient';
-<<<<<<< HEAD
-    
-    const size = (Math.floor(Math.random() * 11) + 15) + 'px';
-    smoke.style.width = size;
-    smoke.style.height = size;
-    
-=======
 
     const size = (Math.floor(Math.random() * 11) + 15) + 'px';
     smoke.style.width = size;
     smoke.style.height = size;
 
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
     smoke.style.left = (x + (Math.random() - 0.5) * rectWidth) + 'px';
     smoke.style.top = y + 'px';
 
@@ -3075,9 +2778,6 @@ function createAmbientSmoke(x, y, rectWidth) {
     document.body.appendChild(smoke);
     setTimeout(() => smoke.remove(), 2200);
 }
-<<<<<<< HEAD
-
-=======
 // Ortak cutscene mantığı — showStoryCutscene ve showStoryCutscene2 için tek noktadan
 function runCutscene(config, callback) {
     const steps = config.steps;
@@ -3160,14 +2860,14 @@ function showStoryCutscene(callback) {
 
 function applyWinterTheme() {
     if (!gameScene) return;
-    
+
     // Gökyüzünü ve HTML arkaplanını kasvetli gece/kış rengine çevir
     document.body.style.backgroundColor = '#1a202c';
     gameScene.cameras.main.setBackgroundColor('#1a202c');
 
     // Ağaçları, dağları ve zemini soğuk, donuk renklere boya (YENİ GÖRSEL GEREKTİRMEZ)
     if (farMountains) farMountains.setTint(0x4a5568);
-    if (midTrees) midTrees.setTint(0x2d3748); 
+    if (midTrees) midTrees.setTint(0x2d3748);
     if (solidGround) solidGround.fillColor = 0x1a202c;
 
     // Ortam karanlık olduğu için tren farlarını baştan aç
@@ -3341,7 +3041,6 @@ window.startStoryMode2 = function() {
         gameStarted = true;
         isStoryMode2 = true;
         story2Progress = 0;
-        story2Phase = 0;
         isLevelComplete = false;
         story2EventsFired = {};
         story2BrakeOverheat = false;
@@ -3361,9 +3060,8 @@ window.startStoryMode2 = function() {
 
 window.returnToMenuFromLevelComplete = function() {
     document.getElementById("levelCompleteScreen").classList.add("hidden");
-    returnToMenu();
+    window.returnToMenu();
 };
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
 let ambientTimer = 0;
 setInterval(() => {
     const title = document.getElementById('menuMainTitle');
@@ -3379,29 +3077,16 @@ setInterval(() => {
     }
 
     if (menuHeat > 0) {
-<<<<<<< HEAD
-        menuHeat = Math.max(0, menuHeat - 1.2);
-
-        if (menuHeat > 65) {
-=======
         menuHeat = Math.max(0, menuHeat - 1);
 
         title.style.setProperty('--heat', menuHeat / 100);
 
         if (menuHeat > 70) {
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3
             title.classList.add('title-overheated');
         } else {
             title.classList.remove('title-overheated');
         }
 
-<<<<<<< HEAD
-        title.style.filter = `drop-shadow(0 0 ${menuHeat / 3}px rgba(255, 68, 0, ${menuHeat / 100})) drop-shadow(0 4px 6px rgba(0,0,0,0.7))`;
-    } else {
-        title.style.filter = `drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7))`;
-    }
-}, 50);
-=======
         title.style.filter = `drop-shadow(0 ${4 + (menuHeat/15)}px ${6 + (menuHeat/10)}px rgba(255, 68, 0, ${menuHeat / 100}))`;
     } else {
         title.style.setProperty('--heat', 0);
@@ -3409,4 +3094,3 @@ setInterval(() => {
         title.classList.remove('title-overheated');
     }
 }, 50);
->>>>>>> 40b02f449edcf36d870ff2891c3c18255724e7b3

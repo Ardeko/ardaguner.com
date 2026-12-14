@@ -66,10 +66,10 @@ export function loadSave(){
     s.team=String(s.team||'').slice(0,20)||defaultSave(s.driver).team;
     s.color=liveryOf(s.color).hex;
     return s;
-  }catch(e){ return null; }
+  }catch{ return null; }
 }
-export function persist(save){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(save)); }catch(e){} }
-export function wipeSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
+export function persist(save){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(save)); }catch { /* Optional browser operation. */ } }
+export function wipeSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch { /* Optional browser operation. */ } }
 
 /* ── biçimlendirme: 1.55K, 219M ────────── */
 const UNITS=['','K','M','B','T','Qa','Qi'];

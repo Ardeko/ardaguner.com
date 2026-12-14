@@ -20,7 +20,6 @@ import { withImage, featuredProjects } from "../data/projects";
      çubuğunda sitenin alan adı): bunlar web işleri, çerçeve onu
      söylüyor.
 
-   Yüklenemeyen görsel kırık ikon basmasın diye karo `onError`'da
    kendini gizliyor.
 ------------------------------------------------------------------- */
 
@@ -40,7 +39,7 @@ function Gallery({ strings }) {
   useSpotlight(izgara);
 
   const oneCikanIds = new Set(featuredProjects().map((p) => p.id));
-  const kareler = withImage().filter((p) => !oneCikanIds.has(p.id));
+  const kareler = withImage().filter(p => !oneCikanIds.has(p.id) && p.links.live).reverse();
   const orta = Math.ceil(kareler.length / 2);
   const sutunlar = [kareler.slice(0, orta), kareler.slice(orta)];
   const cift = kareler.length === 2;
@@ -95,12 +94,10 @@ function Gallery({ strings }) {
                     <div className="gallery-shot">
                       <img
                         src={p.image}
-                        alt={metin.title}
+                        alt=""
                         loading="lazy"
                         decoding="async"
-                        onError={(e) => {
-                          e.currentTarget.closest(".gallery-item").hidden = true;
-                        }}
+                        width="1600" height="1000"
                       />
                     </div>
                     <figcaption>
@@ -114,6 +111,7 @@ function Gallery({ strings }) {
                       )}
                       <span className={`status status-${p.status}`}>{strings.projectLabels.status[p.status]}</span>
                     </figcaption>
+                    <p className="gallery-note">{metin.desc}</p>
                   </Reveal>
                 );
               })}

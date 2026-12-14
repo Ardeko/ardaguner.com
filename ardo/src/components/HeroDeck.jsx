@@ -1,133 +1,115 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PROJECTS } from "../data/projects";
-import { hassasIsaretci, azalt } from "../motion/core";
+import { azalt } from "../motion/core";
+import { lenisRef } from "../motion/lenis";
+import ProjectLinks from "./ProjectLinks";
+import "./HeroDeck.css";
 
-/* ------------------------------------------------------------------
-   Hero kart yığını — Spatial UI.
+const previews = ["ardio", "beglobal", "torpidodan", "koncolos"].map(id =>
+  PROJECTS.find(project => project.id === id)
+);
 
-   NEDEN
-   Eski hero'nun sağ yarısı bomboştu: büyük bir isim ve altında metin,
-   yanında 700px karanlık. Bir oyun geliştiricisinin ilk ekranı, işin
-   kendisini göstermeli. Burada beş yayındaki oyunun kapağı, havada
-   duran cam pencereler gibi farklı derinliklerde asılı duruyor.
-
-   DERİNLİK
-   Her kartın bir derinliği var (--d, 0..1). İmleç hareket edince yakın
-   kartlar çok, uzaktakiler az kayıyor (paralaks) ve bütün sahne imlece
-   doğru birkaç derece dönüyor. Konum CSS değişkeniyle yazılıyor; React
-   her fare hareketinde yeniden çizmiyor. Kartların yüzündeki parlama
-   da aynı değişkenle kayıyor — cam yüzeyden yansıyan ışık.
-
-   Dokunmatikte ve hareket azaltıldığında sahne sabit bir kompozisyon.
-
-   Açılış (kartların aşağıdan süzülüp yerine oturması) Hero'daki GSAP
-   zaman çizelgesinde; `.deck-intro` katmanını o oynatıyor. Kaydırınca
-   yığının yukarı süzülmesi de orada (yalnız dekoratif katman — metin
-   ve butonlar paralaksa girmiyor).
-
-   Erişilebilirlik: kartlar dekoratif (alt=""), bütün yığın tek bir
-   link: "Seçilmiş işlere git". Klavyede tek durak.
-------------------------------------------------------------------- */
-
-// x / y / w: sahnenin yüzdesi. d: derinlik (1 = en önde). r: eğim (derece).
-const KARTLAR = [
-  { id: "rushville", src: "/games/rushville.jpg", x: 2, y: 70, w: 38, d: 0.35, r: -3, minor: true },
-  { id: "skyline", src: "/games/skyline-swinger-cover-640.webp", x: 40, y: 1, w: 58, d: 0.5, r: 4 },
-  { id: "apex", src: "/games/apex-shift-cover-640.webp", x: 0, y: 9, w: 45, d: 0.62, r: -6, minor: true },
-  { id: "legendOfRey", src: "/games/legend-of-rey.jpg", x: 55, y: 63, w: 43, d: 0.78, r: 5 },
-  { id: "torpidodan", src: "/games/torpidodan.svg", x: 8, y: 31, w: 70, d: 1, r: -2.5 },
-];
-
-const durumOf = (id) => PROJECTS.find((p) => p.id === id)?.status;
-
-function HeroDeck({ strings, label }) {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !hassasIsaretci() || azalt()) return undefined;
-    const hero = el.closest(".hero") || el;
-    let raf = 0;
-    let hx = 0;
-    let hy = 0;
-    let x = 0;
-    let y = 0;
-
-    const ciz = () => {
-      x += (hx - x) * 0.07;
-      y += (hy - y) * 0.07;
-      el.style.setProperty("--hx", x.toFixed(4));
-      el.style.setProperty("--hy", y.toFixed(4));
-      if (Math.abs(hx - x) > 0.001 || Math.abs(hy - y) > 0.001) raf = requestAnimationFrame(ciz);
-      else raf = 0;
-    };
-    const hareket = (e) => {
-      hx = (e.clientX / window.innerWidth) * 2 - 1;
-      hy = (e.clientY / window.innerHeight) * 2 - 1;
-      if (!raf) raf = requestAnimationFrame(ciz);
-    };
-    const cik = () => {
-      hx = 0;
-      hy = 0;
-      if (!raf) raf = requestAnimationFrame(ciz);
-    };
-
-    hero.addEventListener("pointermove", hareket, { passive: true });
-    hero.addEventListener("pointerleave", cik);
-    return () => {
-      hero.removeEventListener("pointermove", hareket);
-      hero.removeEventListener("pointerleave", cik);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  return (
-    <a href="#work" className="deck" ref={ref} aria-label={label}>
-      <span className="deck-halo" aria-hidden="true" />
-      <span className="deck-stage" aria-hidden="true">
-        {KARTLAR.map((k, i) => {
-          const baslik = strings.projectItems[k.id]?.title || k.id;
-          const durum = durumOf(k.id);
-          return (
-            <span
-              key={k.id}
-              className={`deck-slot${k.minor ? " is-minor" : ""}`}
-              style={{
-                "--x": k.x,
-                "--y": k.y,
-                "--w": k.w,
-                "--d": k.d,
-                "--r": k.r,
-                "--bob": `${6.5 + i * 1.3}s`,
-                "--bob-delay": `${-i * 1.7}s`,
-                zIndex: Math.round(k.d * 10),
-              }}
-            >
-              <span className="deck-intro">
-                <span className="deck-bob">
-                  <span className="deck-card">
-                    <img
-                      src={k.src}
-                      alt=""
-                      width="640"
-                      height="360"
-                      decoding="async"
-                      draggable="false"
-                    />
-                    <span className="deck-sheen" />
-                    <span className="deck-cap">
-                      <span className={`deck-dot status-${durum || "live"}`} />
-                      {baslik}
-                    </span>
-                  </span>
-                </span>
-              </span>
-            </span>
-          );
-        })}
-      </span>
-    </a>
-  );
+function Cover({ project }) {
+  return <>
+    <img className="deck-art" src={project.thumbnail || project.image} alt="" width="800" height="450" draggable="false" />
+    {project.id === "koncolos" && <img className="deck-logo" src="/koncolos/wordmark.webp" alt="" draggable="false" />}
+  </>;
 }
 
-export default HeroDeck;
+export default function HeroDeck({ strings }) {
+  const [index, setIndex] = useState(null);
+  const dialog = useRef(null);
+  const start = useRef(null);
+  const stage = useRef(null);
+  const H = strings.hero;
+  const L = strings.projectLabels;
+  const current = previews[index];
+  const activeCard = useRef(null);
+  const isOpen = index !== null;
+  const shift = delta => setIndex(i => (i + delta + previews.length) % previews.length);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const modal = dialog.current;
+    const lenis = lenisRef.current;
+    lenis?.stop();
+    modal.showModal();
+    return () => {
+      modal.close();
+      activeCard.current?.focus({ preventScroll: true });
+      lenis?.start();
+    };
+  }, [isOpen]);
+
+  function move(e) {
+    if (azalt() || e.pointerType !== "mouse") return;
+    const box = stage.current.getBoundingClientRect();
+    stage.current.style.setProperty("--x", (e.clientX - box.left) / box.width - .5);
+    stage.current.style.setProperty("--y", (e.clientY - box.top) / box.height - .5);
+    const card = e.target.closest("button");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--light-x", (e.clientX - rect.left) / rect.width * 100 + "%");
+    card.style.setProperty("--light-y", (e.clientY - rect.top) / rect.height * 100 + "%");
+  }
+
+  function swipe(e) {
+    if (!start.current) return;
+    const dx = e.changedTouches[0].clientX - start.current.x;
+    const dy = e.changedTouches[0].clientY - start.current.y;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) shift(dx < 0 ? 1 : -1);
+    start.current = null;
+  }
+
+  return (
+    <div className="deck" role="group" aria-label={H.deckLabel}>
+      <div className="deck-stage" ref={stage} onPointerMove={move}
+        onPointerLeave={() => stage.current.removeAttribute("style")}>
+        {previews.map((p,i) => (
+          <div key={p.id} className={`deck-slot deck-${p.id}`}>
+            <div className="deck-intro">
+              <button type="button" className="deck-card" aria-haspopup="dialog"
+                aria-label={`${H.explore} · ${strings.projectItems[p.id].title}`}
+                onClick={e => { activeCard.current = e.currentTarget; setIndex(i); }}>
+                <Cover project={p} />
+                <span className="deck-glint" />
+                <span className="deck-open">{strings.projectItems[p.id].title} <span aria-hidden="true">↗</span></span>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+      <dialog ref={dialog} className="preview" aria-labelledby="preview-title"
+        data-lenis-prevent onClose={() => setIndex(null)}
+        onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}
+        onKeyDown={e => {
+          if (e.key === "ArrowLeft") shift(-1);
+          if (e.key === "ArrowRight") shift(1);
+          if (e.key === "/" || (e.ctrlKey && e.key === "k")) e.stopPropagation();
+        }}>
+        {current && <div>
+          <div className="preview-image" onTouchStart={e => {
+            start.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          }} onTouchEnd={swipe}>
+            <Cover key={current.id} project={current} />
+            <button type="button" className="preview-close" aria-label={H.close} onClick={() => dialog.current.close()}>×</button>
+          </div>
+          <div className="preview-body">
+            <div className="deck-strip">
+              <span className="deck-no">0{index + 1} / 0{previews.length}</span>
+              <span className={`status status-${current.status}`}>{L.status[current.status]}</span>
+              <button type="button" aria-label={H.previous} onClick={() => shift(-1)}>←</button>
+              <button type="button" aria-label={H.next} onClick={() => shift(1)}>→</button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <h2 className="display" id="preview-title">{strings.projectItems[current.id].title}</h2>
+              <p>{strings.projectItems[current.id].desc}</p>
+              <ul className="tech">{current.tech.map(tech => <li key={tech}>{tech}</li>)}</ul>
+            </div>
+            <ProjectLinks project={current} labels={L.link} />
+          </div>
+        </div>}
+      </dialog>
+    </div>
+  );
+}

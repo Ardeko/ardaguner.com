@@ -184,11 +184,11 @@ export function analyze(ptsW,hw){
   let i=0;
   // halkayı bir viraj ortasından başlatmamak için düz bir yerden başla
   let startI=0; for(let q=0;q<n;q++){ if(ks[q]<K_CORNER){ startI=q; break; } }
-  let inC=false,cStart=0,turn=0,apex=0,apexK=0;
+  let inC=false,turn=0,apex=0,apexK=0;
   for(let c=0;c<=n;c++){
     i=(startI+c)%n;
     const on=ks[i]>=K_CORNER&&c<n;
-    if(on&&!inC){ inC=true; cStart=c; turn=0; apexK=0; }
+    if(on&&!inC){ inC=true; turn=0; apexK=0; }
     if(on){ turn+=wrapA(trk.ang[(i+1)%n]-trk.ang[i]); if(ks[i]>apexK){ apexK=ks[i]; apex=i; } }
     if(!on&&inC){
       inC=false;
@@ -438,9 +438,10 @@ export function decodeSpec(str){
       pts.push([u/4095,v/4095]);
     }
     return sanitizeSpec({v:1,name,size,hw,theme,laps,pts});
-  }catch(e){ return null; }
+  }catch{ return null; }
 }
 export function cleanName(s){
+  // eslint-disable-next-line no-control-regex -- Remove ASCII control characters from track names.
   return String(s||'').replace(/[\u0000-\u001f\u007f<>]/g,'').trim().slice(0,NAME_MAX);
 }
 export function sanitizeSpec(o){

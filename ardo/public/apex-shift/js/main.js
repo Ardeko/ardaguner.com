@@ -6,8 +6,8 @@ import {openEditor,closeEditor,renderSavedList,editorToast} from './draw/editor.
 import {decodeSpec} from './draw/geometry.js';
 
 const PREF_KEY='apexShift.prefs';
-function readPrefs(){ try{ return JSON.parse(localStorage.getItem(PREF_KEY))||{}; }catch(e){ return {}; } }
-function writePrefs(){ try{ localStorage.setItem(PREF_KEY,JSON.stringify(prefs)); }catch(e){} }
+function readPrefs(){ try{ return JSON.parse(localStorage.getItem(PREF_KEY))||{}; }catch{ return {}; } }
+function writePrefs(){ try{ localStorage.setItem(PREF_KEY,JSON.stringify(prefs)); }catch { /* Optional browser operation. */ } }
 const prefs=readPrefs();
 
 const SUBS={

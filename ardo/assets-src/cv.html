@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Arda Güner</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; }
+    body { width: 210mm; padding: 10mm 14mm; color: #18232e; font: 400 9.5pt/1.43 'Inter Variable',sans-serif; }
+    header, footer, article div, .byline { display: flex; align-items: baseline; justify-content: space-between; }
+    header { align-items: center; padding-bottom: 5mm; border-bottom: 1.5pt solid #18232e; }
+    h1 { font: italic 52pt/.97 'Instrument Serif',serif; letter-spacing: -.03em; margin-bottom: 2.5mm; }
+    .role { font-size: 11pt; font-weight: 500; }
+    address { text-align: right; font-style: normal; line-height: 1.6; }
+    a { color: #244663; text-decoration: underline; text-underline-offset: 2pt; }
+    .byline { margin: 5mm 0 1mm; font-weight: 450; font-size: 10.4pt; max-width: 98%; }
+    main { display: grid; grid-template-columns: minmax(0, 1.86fr) minmax(0, 1fr); gap: 9mm; }
+    h2 { font: italic 22pt/1.1 'Instrument Serif',serif; margin: 4mm 0 2mm; padding-bottom: 1.8mm; border-bottom: .7pt solid #a7b2bc; }
+    article { margin-bottom: 2.3mm; break-inside: avoid; }
+    strong { font-size: 10pt; font-weight: 650; }
+    article span { font-size: 8.4pt; color:#405568; white-space:nowrap; font-variant-numeric: tabular-nums; }
+    article b { display:block; font-weight: 500; color: #315471; }
+    article p { color:#35424b; margin-top: 1mm; }
+    aside article { margin-bottom: 2.4mm; }
+    footer { margin-top: 3mm; padding-top: 2mm; border-top: 1pt solid #263c4c; font-size: 9pt; color: #384b5b; }
+  </style>
+</head>
+<body>
+  <script type="module">
+    import '@fontsource-variable/inter'
+    import '@fontsource/instrument-serif/latin-400-italic.css'
+    import '@fontsource/instrument-serif/latin-ext-400-italic.css'
+    import turkish from '../locales/tr.json'
+    import english from '../locales/en.json'
+    const tr = location.search !== '?en'
+    const t = (a,b) => tr ? a : b
+    const a = (tr ? turkish : english).about
+    const title = t('Yazılım Mühendisi', 'Software Engineer')
+    document.title = 'Arda Güner — ' + title
+    document.documentElement.lang = t('tr', 'en')
+    const jobs = [4,5,3,2,1,0].map(i => {
+      const [dates, job] = a.jobs[i].split(': ')
+      const [org, role] = job.split(', ')
+      return `<article><div><strong>${org}</strong><span>${dates.replace('-', '–')}</span></div>
+        <b>${role}</b><p>${a.responsibilities[i]}</p></article>`
+    }).join('')
+    const skills = [
+      [t('Programlama', 'Programming'), 'C++, C#, Python, JavaScript, TypeScript, GDScript, Delphi, Dart'],
+      ['Web & API', 'React, Next.js, Node.js, ASP.NET Core, FastAPI, SignalR, WebRTC'],
+      [t('Mobil ve oyun', 'Mobile and games'), 'Flutter, Capacitor, Godot, Phaser, Pygame'],
+      [t('Veri ve araçlar','Data and tools'), 'SQL Server, MySQL, MongoDB, Firebase, Git, Docker, GitHub Actions'],
+    ]
+    document.body.insertAdjacentHTML('afterbegin', `
+      <header>
+        <div><h1>Arda Güner</h1><p class="role">${title} · ${t('İstanbul','Istanbul')}, Türkiye</p></div>
+        <address><a href="mailto:ardaguner2000@gmail.com">ardaguner2000@gmail.com</a><br>
+          <a href="https://ardaguner.com">ardaguner.com</a><br>
+          <a href="https://github.com/Ardeko">github.com/Ardeko</a>
+        </address>
+      </header>
+      <p class="byline">${t('Web ve mobil uygulamalar geliştiriyorum. Veri görselleştirme, gerçek zamanlı iletişim ve yazılım desteği alanlarında çalıştım. Kurucusu olduğum Ardeko Studios’ta bağımsız oyunlar geliştiriyorum.', 'I build web and mobile applications. My work spans data visualisation, real-time communication and software support. I also design and develop independent games as the founder of Ardeko Studios.')}</p>
+      <main>
+        <section><h2>${a.workExperience}</h2>${jobs}
+          <h2>${t('Seçili projeler','Selected projects')}</h2>
+          <article><strong><a href="https://ardio.space">Ardio</a></strong><p>${t('SignalR ve WebRTC ile web ve Windows için sesli ve yazılı sohbet uygulaması.','A voice and text chat application for the web and Windows using SignalR and WebRTC.')}</p></article>
+          <article><strong>Torpidodan</strong><p>${t('React, TypeScript ve Capacitor ile geliştirdiğim, iOS ve Android’de yayımlanan otomobil galerisi simülasyonu.','A car dealership simulation for iOS and Android built with React, TypeScript and Capacitor.')}</p></article>
+          <article><strong>Koncolos</strong><p>${t('Godot ile geliştirdiğim psikolojik korku oyunu. Çok oyunculu mimari, oyun tasarımı ve programlama.','A co-op psychological horror game in development with Godot. My work includes multiplayer architecture, design and programming.')}</p></article>
+        </section>
+        <aside>
+          <h2>${a.education}</h2>
+          <article><strong>${t('Altınbaş Üniversitesi','Altınbaş University')}</strong><p>${t('Yazılım Mühendisliği','Software Engineering')}<br>2018–2023</p></article>
+          <h2>${a.skills}</h2>
+          ${skills.map(([label,items])=>`<article><strong>${label}</strong><p>${items}</p></article>`).join('')}
+          <h2>${t('Ar-Ge','R&D')}</h2>
+          <article><strong>EVA</strong><p>${t('Otonom yön bulma için görüntü işleme ve PID kontrol algoritmaları.','Computer vision and PID control algorithms for autonomous navigation.')}</p></article>
+          <h2>${a.certificates}</h2>
+          <article><strong>MathWorks</strong><p>MATLAB Onramp<br>Simulink Onramp</p></article>
+          <h2>${t('Diller','Languages')}</h2>
+          <p>${a.languagesSpoken.split('   /   ').join('<br>')}</p>
+        </aside>
+      </main>
+      <footer><span>Arda Güner · ${t('Aralık','December')} 2026</span>
+        <a href="https://www.linkedin.com/in/arda-g%C3%BCner/">LinkedIn</a>
+        <a href="https://ardekostudios.com/">ardekostudios.com</a>
+      </footer>`)
+  </script>
+</body>
+</html>

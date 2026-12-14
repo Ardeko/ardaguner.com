@@ -17,7 +17,7 @@ import { hassasIsaretci, azalt } from "./core";
 export function useSpotlight(ref, selector = ".spot") {
   useEffect(() => {
     const kap = ref.current;
-    if (!kap || !hassasIsaretci()) return undefined;
+    if (!kap || !hassasIsaretci() || azalt()) return undefined;
     let raf = 0;
     let ex = 0;
     let ey = 0;

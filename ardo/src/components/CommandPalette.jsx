@@ -79,11 +79,11 @@ function ogeler(strings, language) {
     grup: "p",
     icon: KATEGORI_IKON[p.category] || "box",
     label: strings.projectItems[p.id]?.title || p.id,
-    meta: `${L.category[p.category]} · ${p.year}`,
+    meta: `${L.category[p.category]} · ${p.year || strings.journey.undated}`,
     status: p.status,
     featured: oneCikan.has(p.id),
-    ara: [p.tech.join(" "), p.platforms, L.status[p.status]].join(" "),
-    act: { tip: "proje", id: p.id },
+    ara: [p.id === "ardio" ? "REVO" : "", p.tech.join(" "), p.platforms, L.status[p.status]].join(" "),
+    act: p.links.study ? { tip: "rota", to: p.links.study } : { tip: "proje", id: p.id },
   }));
 
   const eylem = [
@@ -173,7 +173,7 @@ function CommandPalette({ open, onClose, language, setLanguage, strings }) {
     const el = document.querySelector(hash);
     if (!el) return;
     if (lenisRef.current) lenisRef.current.scrollTo(el, { force: true, duration: 1.4 });
-    else el.scrollIntoView({ behavior: "smooth" });
+    else el.scrollIntoView();
   };
 
   const calistir = (o) => {
@@ -190,7 +190,7 @@ function CommandPalette({ open, onClose, language, setLanguage, strings }) {
       case "proje":
         onClose();
         if (ana) window.dispatchEvent(new CustomEvent("timeline:open", { detail: a.id }));
-        else window.location.assign("/#journey");
+        else navigate("/#tl-" + a.id);
         break;
       case "dil":
         setLanguage(language === "tr" ? "en" : "tr");
@@ -213,7 +213,7 @@ function CommandPalette({ open, onClose, language, setLanguage, strings }) {
         break;
       case "cv":
         onClose();
-        window.open(language === "tr" ? "/files/arda-guner-cv-tr.pdf" : "/files/arda-guner-cv-en.pdf", "_blank", "noopener");
+        window.open(language === "tr" ? "/files/arda-guner-2026-tr.pdf" : "/files/arda-guner-2026-en.pdf", "_blank", "noopener");
         break;
       case "dis":
         onClose();
@@ -269,6 +269,7 @@ function CommandPalette({ open, onClose, language, setLanguage, strings }) {
             onChange={(e) => setSorgu(e.target.value)}
             onKeyDown={tus}
             placeholder={P.placeholder}
+            aria-label={P.placeholder}
             role="combobox"
             aria-expanded="true"
             aria-controls="cmdk-liste"

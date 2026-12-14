@@ -13,7 +13,7 @@ function load(id){
     const v=JSON.parse(localStorage.getItem(LS_PREFIX+id));
     if(!v||!isFinite(v.best)||v.best<=0) return null;
     return v;
-  }catch(e){ return null; }
+  }catch{ return null; }
 }
 function store(id,data){
   try{
@@ -24,7 +24,7 @@ function store(id,data){
     // en eski kayıtları sil: hayaletler birkaç on KB, depo dolmasın
     for(const old of idx.slice(MAX_KEEP)) localStorage.removeItem(LS_PREFIX+old);
     localStorage.setItem(LS_INDEX,JSON.stringify(idx.slice(0,MAX_KEEP)));
-  }catch(e){}
+  }catch { /* Optional browser operation. */ }
 }
 
 /* İkili arama: arr içinde f(arr[i]) <= v olan son indeks. */

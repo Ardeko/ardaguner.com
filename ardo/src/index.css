@@ -26,8 +26,8 @@
   --text: #f5f5f4;
   /* Zemin koyulaşınca iki gri tonu bir tık açıldı: --faint artık küçük
      etiketlerde ~4.5:1 kontrasta yaklaşıyor (eskisi ~2.8:1'di). */
-  --muted: rgba(245, 245, 244, 0.6);
-  --faint: rgba(245, 245, 244, 0.42);
+  --muted: rgba(245, 245, 244, 0.74);
+  --faint: rgba(245, 245, 244, 0.61);
 
   /* Aksan — arka plan ışığı, aurora ve odak halkalarının ikinci tonu. */
   --accent: #89aacc;
@@ -67,7 +67,7 @@
   --live: #4ade80;
   --wip: #fbbf24;
 
-  --font-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Instrument Serif", Georgia, serif;
   --font-pixel: "Silkscreen", ui-monospace, "Cascadia Mono", monospace;
 
@@ -133,6 +133,8 @@ html.lenis.lenis-smooth {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
   }
 }
 
@@ -274,7 +276,7 @@ h3 {
 
 .section {
   position: relative;
-  padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+  padding: clamp(3rem, 6vw, 5.5rem) var(--gutter);
 }
 
 .shell {

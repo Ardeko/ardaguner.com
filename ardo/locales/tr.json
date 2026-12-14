@@ -1,7 +1,7 @@
 {
   "profession": "Yazılım Mühendisi",
   "nav": {
-    "home": "Anasayfa",
+    "home": "Ana sayfa",
     "about": "Hakkımda",
     "projects": "Projeler",
     "contact": "İletişim",
@@ -11,7 +11,7 @@
   },
   "hero": {
     "title": "Merhaba, Ben Arda!",
-    "subtitle": "Web uygulamaları ve bağımsız oyunlar geliştiriyorum.",
+    "subtitle": "Web ve mobil uygulamalar geliştiriyor, bağımsız oyunlar tasarlıyorum.",
     "tipTitle": "Yazılım İpucu",
     "aboutButton": "Hakkımda Daha Fazla",
     "ardioButton": "💬 Ardio ile Sohbet Et",
@@ -20,55 +20,68 @@
       "live": "yayında",
       "games": "oyun"
     },
-    "founderChip": "Ardeko Studios'un kurucusu",
-    "deckLabel": "Seçilmiş işlere git"
+    "founderChip": "Ardeko Studios kurucusu",
+    "deckLabel": "Dört projeden önizlemeler",
+    "previous": "Önceki proje",
+    "next": "Sonraki proje",
+    "explore": "Önizle",
+    "location": "İstanbul",
+    "close": "Önizlemeyi kapat"
   },
   "about": {
     "title": "Hakkımda",
     "description": "Merhaba, ben Arda Güner. Yazılım yolculuğuma C++ ile başladım; bugün web, mobil ve oyun geliştirme üzerine projeler üretiyorum.",
     "detailedDescription": [
-      "Merhaba, ben Arda Güner. Yazılım geliştirme yolculuğuma C++ ile başladım; bu dille edindiğim algoritma ve bellek yönetimi temeli, bugün her yeni teknolojiye yaklaşımımı şekillendiriyor. Zamanla modern web teknolojilerine yönelerek bu alanda güçlü bir teknik altyapı edindim. React, TypeScript ve Node.js başta olmak üzere JavaScript ekosistemindeki araçlarla; ayrıca Next.js ve ASP.NET Core ile sürdürülebilir, performanslı ve kullanıcı odaklı web uygulamaları geliştiriyorum. Yazılımı yalnızca bir iş değil, sürekli gelişen bir problem çözme disiplini olarak görüyorum.",
-      "Şu dönemde odağım oyun geliştirme tarafında: Python ve Delphi ile masaüstü oyun projeleri, Godot 4 ve Phaser 3 + Matter.js ile mobil ve web oyunları üzerinde çalışıyorum. Mobil tarafta Flutter ve Dart ile kullanıcı deneyimi yüksek ve ölçeklenebilir uygulamalar geliştiriyorum; Capacitor ile web tabanlı oyunlarımı mobil platformlara taşıyorum. Kotlin konusunda ise aktif bir öğrenme sürecindeyim ve mobil platformlardaki teknik yetkinliğimi sürekli ileri taşımayı hedefliyorum.",
-      "Geçmişte bilişim ve kodlama eğitmeni olarak çocuklara algoritmik düşünme ve problem çözme becerileri kazandırdım. Scratch tabanlı eğitimlerde odak noktam, yalnızca kod yazdırmak değil; sistematik düşünmeyi, adım adım çözüm üretmeyi ve üretken bir bakış açısı geliştirmeyi öğretmekti.",
-      "Tüm bunların yanında, kendi kurduğum oyun şirketi olan Ardeko Studios çatısı altında tek başıma bağımsız (indie) oyunlar geliştiriyor ve oyun dünyasında yaratıcı fikirlerimi hayata geçiriyorum."
+      "Ben Arda Güner. İstanbul’da yaşayan bir yazılım mühendisi ve Ardeko Studios’un kurucusuyum. Altınbaş Üniversitesi’nde yazılım mühendisliği okudum. İlk programlarımı C++ ile yazdım.",
+      "Kariyerime teknik destek ve ağ izleme alanlarında başladım. TAC’ta React ile veri görselleştirme bileşenleri geliştirdim. Üsküdar’da çocuklara Scratch ve robotik kodlama öğrettim. Bugün BENTAŞ’ta yazılım destek mühendisi olarak çalışıyorum.",
+      "Kendi projelerimde tarayıcıdan çalışan iletişim araçları ve mobil uygulamalar geliştiriyorum. Stüdyomda ise fikir aşamasından mağaza yayınına kadar oyunların tasarımını ve yazılımını üstleniyorum. Ar-Ge çalışmalarım arasında otonom araçlar için görüntü işleme ve gerçek zamanlı grafikler var."
     ],
-    "workExperience": "Çalışma Hayatım",
+    "workExperience": "İş deneyimi",
     "education": "Eğitim",
     "educationDetails": "2018-2023: Altınbaş Üniversitesi, Yazılım Mühendisliği",
     "jobs": [
-      "2019-2021: DNY, Teknik Destek Stajyeri",
+      "2019-2021: DNY Bilişim, Teknik Destek",
       "2023: Fit Bilişim ve Danışmanlık, Ağ İzleme Stajyeri",
       "2023-2025: TAC A.Ş., Yazılım Geliştirme Uzmanı",
       "2025-2026: Üsküdar Ünalan Çocuk Üniversitesi, Bilişim ve Kodlama Eğitmeni",
       "2026-Günümüz: BENTAŞ A.Ş., Yazılım Destek Mühendisi",
       "2026-Günümüz: Ardeko Studios, Kurucu & Oyun Geliştirici"
     ],
-    "skills": "Yeteneklerim",
+    "skills": "Teknik yetkinlikler",
     "languages": "Programlama Dilleri: C++, C#, Python, JavaScript, TypeScript, Delphi (Object Pascal), Dart",
     "webTechnologies": "Web & Backend: React, Next.js, Node.js, Tailwind CSS, ASP.NET Core, FastAPI, SignalR",
-    "gameTechnologies": "Oyun Geliştirme: Godot 4, Phaser 3 + Matter.js, Pygame, FireMonkey, Capacitor",
+    "gameTechnologies": "Oyun ve mobil: Godot 4, GDScript, Phaser 3, Matter.js, Pygame, FireMonkey, Capacitor, Flutter",
     "databases": "Veritabanı: MSSQL, MySQL, MongoDB",
     "tools": "Araçlar & Süreç: Git/GitHub, Vite, Docker, CI/CD, i18n & çoklu dil desteği",
     "os": "Platformlar: Windows, macOS, Linux (Ubuntu), Android & iOS",
     "additionalSkills": [
-      "Algoritma tasarımı ve problem çözme",
-      "Fizik tabanlı oyun mekanikleri ve performans optimizasyonu",
-      "Mobil yayınlama süreçleri (App Store, Google Play)",
-      "Çok dilli (i18n) ve RTL destekli arayüz geliştirme"
+      "Veri görselleştirme ve API entegrasyonu",
+      "Görüntü işleme ve otonom yön bulma",
+      "Gerçek zamanlı iletişim ve çok oyunculu sistemler",
+      "Mobil uygulamaların derleme ve yayın süreçleri"
     ],
-    "hobbies": "Hobilerim",
+    "hobbies": "İş dışında",
     "hobbyList": [
-      "Yaratıcı oyun fikirleri geliştirmek",
-      "Bilim kurgu filmleri izlemek",
-      "Buz pateni yaparak hem zihin hem de bedenimi dinlendirmek",
-      "Scuba Diving ve su altı keşifleriyle doğanın derinliklerini deneyimlemek",
-      "Drone pilotluğu ile modern teknolojiyi hobiyle birleştirmek"
+      "Oyun tasarımı",
+      "Bilim kurgu filmleri",
+      "Buz pateni",
+      "Tüplü dalış",
+      "Drone pilotluğu"
     ],
-    "philosophy": "Hayat felsefem, sürekli öğrenme, keşfetme ve yeniliklere açık olmaktır.",
-    "githubCTA": "Ayrıca, projelerimi GitHub hesabımda paylaşıyorum. Daha fazlası için:",
+    "githubCTA": "Açık kaynak projelerimin koduna göz at.",
     "githubLink": "GitHub Profilim",
     "now": "Şu an",
-    "focus": "Odak noktaları"
+    "focus": "Üzerinde çalıştığım alanlar",
+    "responsibilities": [
+      "Müşterilerin teknik sorunlarını çözmelerine yardımcı oldum.",
+      "Ağ performansını izledim ve verimliliği artırmaya yönelik çalışmalara katıldım.",
+      "Goldenhorn için web bileşenleri geliştirdim. API entegrasyonları yaptım, eski kodu modüllere ayırdım ve otomatik testler kurdum.",
+      "Mini oyunlar ve sensör uygulamalarıyla çocuklara algoritma kurmayı ve problem çözmeyi öğrettim.",
+      "",
+      "Web, mobil ve masaüstü oyunlarının tasarım, geliştirme ve yayın süreçlerini yürütüyorum."
+    ],
+    "languagesSpoken": "Türkçe · Ana dil   /   İngilizce · İleri",
+    "certificates": "Sertifikalar"
   },
   "projects": {
     "restricted": "Bu proje telif hakları nedeniyle paylaşılmamaktadır."
@@ -80,20 +93,22 @@
     "copy": "Kopyala",
     "copied": "Kopyalandı",
     "heading": "Birlikte çalışalım",
-    "lede": "Proje, iş birliği ya da sadece merhaba — kutunuz açık.",
+    "lede": "Yazılım projeleri, stüdyo çalışmaları ve iş birlikleri için bana ulaşabilirsin.",
     "mailCta": "E-posta gönder",
-    "skylineAlt": "İstanbul silueti: Galata Kulesi, Ayasofya, Sultanahmet ve Süleymaniye camileri, Boğaz Köprüsü."
+    "skylineAlt": "İstanbul silueti: Galata Kulesi, Ayasofya, Sultanahmet ve Süleymaniye camileri, Boğaz Köprüsü.",
+    "failed": "Adres seçildi. Kopyalamak için cihazının kopyala komutunu kullan."
   },
   "cv": {
     "title": "Özgeçmiş",
-    "downloadButton": "PDF Dosyası (TR)"
+    "downloadButton": "Özgeçmiş · PDF"
   },
   "projectLabels": {
     "status": {
       "live": "Yayında",
       "source": "Kaynak kodu",
       "wip": "Geliştiriliyor",
-      "restricted": "Telif nedeniyle paylaşılmıyor"
+      "restricted": "Kapalı kaynak",
+      "archive": "Arşiv"
     },
     "category": {
       "game": "Oyun",
@@ -104,19 +119,20 @@
     },
     "link": {
       "github": "Kaynak kodu",
-      "live": "Canlı",
+      "live": "Siteyi aç",
       "promo": "Tanıtım",
       "play": "Oyna",
       "download": "İndir",
       "appStore": "App Store",
       "googlePlay": "Google Play",
-      "itch": "itch.io"
+      "itch": "itch.io",
+      "study": "Projeyi incele"
     }
   },
   "projectItems": {
     "protocol": {
       "title": "Protocol",
-      "desc": "Heyecan dolu bir hız ve strateji yarışı. İlk oyun denemelerimden biri."
+      "desc": "Hız ve strateji üzerine kurduğum, tepeden görünümlü ilk arcade yarış oyunlarımdan biri."
     },
     "ardobot": {
       "title": "Ardobot",
@@ -124,7 +140,7 @@
     },
     "teknofest": {
       "title": "Teknofest Otonom Su Altı Dronu",
-      "desc": "Otonom görüntü işleme teknolojisiyle tasarlanan su altı dronu. Yazılım tarafı gerçek zamanlı görüntü analizi üzerine kuruldu."
+      "desc": "EVA ekibinde otonom araçların yön bulması için görüntü işleme ve PID kontrol algoritmaları üzerine çalıştım. Su altı aracı projesinde hedef, aracın kendi rotasını izleyebilmesiydi."
     },
     "wordeko": {
       "title": "Wordeko",
@@ -136,19 +152,23 @@
     },
     "renault": {
       "title": "Renault Randevu & Muayene",
-      "desc": "Renault MAIS için geliştirilen randevu ve muayene uygulaması."
+      "desc": "Renault MAIS için araç muayenelerini ve randevuları yönetmeye yönelik mobil arayüz."
     },
     "ardaguner": {
       "title": "ardaguner.com",
-      "desc": "Kişisel portfolyo sitem — projeler, yetenekler ve iletişim tek adreste."
+      "desc": "Şu anda gezdiğin portfolyo. Proje arşivimi, geliştirme notlarımı ve Code Lab’i bir araya getiriyor."
     },
     "stok": {
       "title": "Stok Ekstresi Web Uygulaması",
-      "desc": "MSSQL veritabanı ile çalışan, filtrelenebilir ASP.NET Core MVC tabanlı stok takibi uygulaması."
+      "desc": "Stok hareketlerini SQL saklı yordamlarıyla sorgulayıp filtrelenebilir bir rapora dönüştüren ASP.NET Core MVC uygulaması."
     },
     "ardio": {
       "title": "Ardio",
-      "desc": "SignalR ve WebRTC ile geliştirilen sesli ve yazılı sohbet uygulaması: stüdyo kalitesinde Opus ses, RNNoise ve DeepFilterNet3 gürültü engelleme, kamera ve ekran paylaşımı. Hesap gerekmez. Web ve Windows."
+      "desc": "Eski adıyla REVO. Hesap açmadan bir odaya katıl, konuş ve ekranını paylaş. SignalR odayı yönetirken ses ve görüntü WebRTC üzerinden katılımcılar arasında taşınıyor.",
+      "notes": {
+        "label": "Bir sesli oda nasıl çalışıyor?",
+        "text": "ASP.NET Core üzerindeki SignalR bağlantısı katılımcıları aynı odada buluşturuyor. Tarayıcılar ses ve görüntüyü WebRTC ile paylaşıyor. Opus ses kalitesi bağlantı kopmadan değiştirilebiliyor. Windows istemcisinde aynı web arayüzünü Photino ve WebView2 ile çalıştırıyorum."
+      }
     },
     "nebula": {
       "title": "Nebula — Balon Patlatma",
@@ -160,7 +180,7 @@
     },
     "ardekostudios": {
       "title": "ardekostudios.com",
-      "desc": "Ardeko Studios’un kendi sitesi — React 19, Vite 8 ve Tailwind v4 üzerine kurulu, TR/EN iki dilli."
+      "desc": "Stüdyonun oyunlarını, tarayıcıda çalışan küçük etkileşimleri ve mağaza bağlantılarını bir araya getiren iki dilli site."
     },
     "kafa": {
       "title": "Kafa Kafaya",
@@ -176,7 +196,7 @@
     },
     "sarteks": {
       "title": "Sarteks Makina",
-      "desc": "Adana merkezli, 50 yılı aşkın süredir Türk iplik sektörüne tekstil makinesi, sarfiyat ve satış sonrası servis sağlayan Sarteks Makina’nın kurumsal sitesi. Next.js 16 üzerine kurulu; RTL desteğiyle birlikte 10 dilde yayında."
+      "desc": "İplik makineleri ve yedek parçalar için çok dilli ürün kataloğu. Arapça sayfalarda gezinme ve sayfa düzeni sağdan sola akıyor."
     },
     "forza": {
       "title": "Forza Orbit",
@@ -184,7 +204,7 @@
     },
     "apex": {
       "title": "Apex Shift",
-      "desc": "Tarayıcıda üç mod: aynı oda kodunu giren herkesle online yarış; kendi pistini çizip saniyeler içinde üzerinde yarıştığın Pist Çiz (botlar, zamana karşı hayalet, linkle paylaşım); ya da takımını yönettiğin idle menajer. NASCAR ovalinde 12 araçlık grid, slipstream, kaza ve pit stop."
+      "desc": "Tarayıcıda kendi pistini çiz, turuna karşı yarış ya da oda koduyla arkadaşlarını çağır. Menajer modunda direksiyonu bırakıp takımın kararlarını ver."
     },
     "dny": {
       "title": "DNY Bilişim",
@@ -192,7 +212,16 @@
     },
     "torpidodan": {
       "title": "Torpidodan",
-      "desc": "İkinci el araba alım-satım simülasyonu. Bir aracın gerçek değeri sana kapalı; elinde sadece gürültülü bir tahmin var. Ekspertize öde, gürültüyü azalt — ya da riske gir ve pazarlık masasında öde."
+      "desc": "İkinci el otomobil galerini yönet. Satıcının istediği fiyat belli, aracın gerçek değeri gizli. Ekspertize para mı ayırırsın, yoksa pazarlık masasında tahminine mi güvenirsin?",
+      "notes": {
+        "label": "Pazarlık mekaniği ve mobil ekranlar",
+        "text": "Oyuncuya sabit bir satış değeri vermek yerine bir tahmin gösteriyorum. Ekspertiz belirsizliği azaltıyor ama galerinin bütçesinden düşüyor. Aynı kararın maliyetini araç ilanında, raporda ve teklif ekranında takip etmek mümkün.",
+        "screens": [
+          "Galeri",
+          "Pazarlık",
+          "Ekspertiz"
+        ]
+      }
     },
     "decoy": {
       "title": "Decoy",
@@ -200,7 +229,7 @@
     },
     "unichain": {
       "title": "Unichain Blockchain İzleme Zinciri",
-      "desc": "Blockchain işlemlerini takip eden bir sistem."
+      "desc": "Blokzincir işlemlerini gerçek zamanlı izlemek için web aracı."
     },
     "metroray": {
       "title": "Metroray",
@@ -209,29 +238,53 @@
     "erafront": {
       "title": "Erafront",
       "desc": "Beş çağ boyunca birim üretip üssünü savunduğun tek ekran strateji oyunu. Taş devrinden geleceğe uzanan teknoloji ağacı, otomatik ilerleyen birimler ve çağ atlama ekonomisi üzerine kurulu. Delphi ve FireMonkey ile Windows için geliştiriliyor."
+    },
+    "beglobal": {
+      "title": "Be Global Packaging",
+      "desc": "Yedi dilde ambalaj kataloğu. Ziyaretçiler ürünlerine göre malzeme ve ambalaj biçimi seçip teklif isteyebiliyor."
+    },
+    "mobileKit": {
+      "title": "Ardeko Mobile Kit",
+      "desc": "Mobil oyunlarımda tekrar eden iOS ve Android derleme adımlarını ortak GitHub Actions şablonlarına taşıdım."
+    },
+    "boya": {
+      "title": "Boya Ligi",
+      "desc": "Canlı yayın izleyicilerinin bir renk takımına katılabildiği arena prototipi. Maç simülasyonunu WebGPU ile çizilen boya ve parçacıklardan ayrı çalıştırıyorum."
+    },
+    "koncolos": {
+      "title": "Koncolos",
+      "desc": "Türk mitolojisinden esinlenen, 2–6 kişilik psikolojik korku oyunu. Ayazlı’da yolu birlikte arıyorsunuz. Fenerinin aydınlattığı kişiyi arkadaşların da görüyor mu?"
     }
   },
   "work": {
-    "eyebrow": "Seçilmiş işler",
+    "eyebrow": "Portfolyo",
     "titleLead": "Öne çıkan",
     "titleAccent": "projeler",
-    "lede": "App Store’da, Google Play’de, itch.io’da ya da doğrudan tarayıcıda — hepsi yayında, hepsi hemen denenebilir."
+    "lede": "Mobilde bir pazarlık simülasyonu, bilgisayarda ortak bir korku deneyimi. Ardından stüdyo dışındaki uygulama, web ve Ar-Ge çalışmalarım.",
+    "art": "Konsept çizimi",
+    "cta": "Koncolos’u keşfet",
+    "apps": "Uygulamalar, web ve Ar-Ge",
+    "games": "Diğer oyunlar",
+    "archive": "Tüm projeleri gör"
   },
   "gallery": {
-    "eyebrow": "",
+    "eyebrow": "Web arşivi",
     "titleLead": "",
-    "titleAccent": "Arşiv",
-    "lede": ""
+    "titleAccent": "Web siteleri",
+    "lede": "Kurumsal kataloglar, stüdyo ve kişisel çalışmalar. Görsele dokunarak siteyi açabilirsin."
   },
   "journey": {
     "eyebrow": "Çizelge",
     "titleLead": "Bugüne kadar",
     "titleAccent": "yaptıklarım",
-    "lede": "2023’ten bugüne {n} proje — oyunlar, uygulamalar ve kurumsal işler.",
+    "lede": "Oyun, uygulama, web ve Ar-Ge alanlarındaki {n} çalışmamı tarihe ve teknolojiye göre inceleyebilirsin.",
     "filterLabel": "Kategoriye göre filtrele",
     "all": "Hepsi",
     "expandAll": "Hepsini aç",
-    "collapseAll": "Hepsini kapat"
+    "collapseAll": "Hepsini kapat",
+    "undated": "Tarihsiz",
+    "search": "Proje veya teknoloji ara",
+    "results": "proje bulundu"
   },
   "notFound": {
     "title": "Burada bir şey yok",
@@ -343,10 +396,10 @@
     }
   },
   "studio": {
-    "eyebrow": "İndie oyun stüdyosu",
-    "tagline": "Torpidodan, Legend of Rey, Switch Master: Railway, Rushville, ve Skyline Swinger'ın arkasındaki oyun stüdyosu.",
+    "eyebrow": "Bağımsız oyun stüdyosu",
+    "tagline": "Ardeko Studios, İstanbul’da kurduğum bağımsız oyun stüdyosu. Burada mobil bulmacalar, tarayıcı oyunları ve bilgisayar için çok oyunculu deneyimler geliştiriyorum.",
     "cta": "Stüdyoyu ziyaret et",
-    "press": "OYUNA BAŞLA",
+    "press": "STÜDYOYA GİT",
     "games": "Stüdyonun oyunları",
     "dioramaAlt": "Ardeko Studios'un izometrik çalışma odası: iki monitör, atari makinesi, maket tren yolu; rafta drone, dalış maskesi, buz patenleri ve futbol topu."
   },

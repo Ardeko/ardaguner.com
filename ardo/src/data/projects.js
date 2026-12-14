@@ -7,20 +7,17 @@ const GH = 'https://github.com/Ardeko';
 
 export const CATEGORIES = ['game', 'app', 'web', 'corporate', 'rnd'];
 
-export const STATUSES = ['live', 'source', 'wip', 'restricted'];
+export const STATUSES = ['live', 'source', 'wip', 'restricted', 'archive'];
 
 export const PROJECTS = [
   {
     id: 'unichain',
-    year: 2023,
-    month: 1,
     category: 'app',
-    status: 'source',
+    status: 'archive',
     platforms: 'WEB',
     tech: ['Blockchain'],
     image: null,
-    unverified: true,
-    links: { github: `${GH}/unichain` },
+    links: {},
   },
   {
     id: 'protocol',
@@ -48,11 +45,11 @@ export const PROJECTS = [
     id: 'teknofest',
     year: 2023,
     category: 'rnd',
-    status: 'source',
+    status: 'archive',
     platforms: 'EMBEDDED',
     tech: ['Python', 'OpenCV'],
     image: null,
-    links: { github: 'https://github.com/EVA-Submarine-Team' },
+    links: {},
   },
   {
     id: 'wordeko',
@@ -67,7 +64,7 @@ export const PROJECTS = [
   },
   {
     id: 'legendOfRey',
-    featured: 2,
+    featured: 6,
     accent: '#c9a64a',
     year: 2024,
     category: 'game',
@@ -75,7 +72,7 @@ export const PROJECTS = [
     platforms: 'DESKTOP',
     tech: ['Python', 'Pygame'],
     image: '/games/legend-of-rey.jpg',
-    links: { itch: 'https://ardeko.itch.io/legend-of-rey' },
+    links: { github: GH + '/Legend-Of-Rey', itch: 'https://ardeko.itch.io/legend-of-rey' },
   },
   {
     id: 'renault',
@@ -95,7 +92,7 @@ export const PROJECTS = [
     status: 'live',
     platforms: 'WEB',
     tech: ['React', 'Vite'],
-    image: null,
+    image: '/shots/ardaguner.webp',
     links: { github: `${GH}/ardaguner.com`, live: 'https://ardaguner.com' },
   },
   {
@@ -111,7 +108,7 @@ export const PROJECTS = [
   },
   {
     id: 'ardio',
-    featured: 6,
+    featured: 2,
     accent: '#8f7dff',
     accent2: '#3fe0d2',
     year: 2025,
@@ -122,6 +119,7 @@ export const PROJECTS = [
     tech: ['ASP.NET Core', 'SignalR', 'WebRTC'],
     image: '/games/ardio.jpg',
     links: {
+      github: GH + '/Revo',
       live: 'https://ardio.space',
       promo: 'https://ardio.site',
       download: `${GH}/Revo/releases/latest/download/Ardio-Setup.exe`,
@@ -164,7 +162,7 @@ export const PROJECTS = [
     status: 'live',
     platforms: 'WEB',
     tech: ['React 19', 'Vite 8', 'Tailwind v4'],
-    image: null,
+    image: '/shots/ardekostudios.webp',
     links: {
       github: `${GH}/ardekostudios.com`,
       live: 'https://ardekostudios.com',
@@ -207,7 +205,7 @@ export const PROJECTS = [
     category: 'game',
     status: 'live',
     platforms: 'IOS · ANDROID',
-    tech: ['Godot'],
+    tech: ['Phaser 3', 'Capacitor'],
     image: '/games/skyline-swinger-cover.webp',
     artwork: {
       width: 1600,
@@ -235,7 +233,6 @@ export const PROJECTS = [
   },
   {
     id: 'forza',
-    featured: 9,
     accent: '#38bdf8',
     year: 2026,
     month: 8,
@@ -244,7 +241,6 @@ export const PROJECTS = [
     platforms: 'WEB · BROWSER',
     tech: ['JavaScript', 'Canvas'],
     image: '/games/forza.jpg',
-    unverified: true,
     links: { play: '/forza-orbit.html' },
   },
   {
@@ -277,6 +273,7 @@ export const PROJECTS = [
     image: '/shots/dny.webp',
     links: {
       live: 'https://dny.com.tr/',
+      github: GH + '/dny-bilisim',
     },
   },
   {
@@ -288,7 +285,7 @@ export const PROJECTS = [
     category: 'game',
     status: 'live',
     platforms: 'IOS · ANDROID',
-    tech: ['React', 'TypeScript', 'Capacitor'],
+    tech: ['React', 'TypeScript', 'Capacitor', 'Firebase'],
     image: '/games/torpidodan.svg',
     links: {
       appStore: 'https://apps.apple.com/tr/app/torpidodan/id6807162427?l=tr',
@@ -298,7 +295,6 @@ export const PROJECTS = [
   },
   {
     id: 'decoy',
-    featured: 8,
     accent: '#a5b4fc',
     year: 2026,
     month: 8,
@@ -331,12 +327,58 @@ export const PROJECTS = [
     image: null,
     links: {},
   },
+  {
+    id: 'mobileKit',
+    year: 2026,
+    month: 9,
+    category: 'rnd',
+    status: 'archive',
+    platforms: 'IOS · ANDROID',
+    tech: ['GitHub Actions', 'Capacitor', 'Godot'],
+    image: null,
+    links: {},
+  },
+  {
+    id: 'boya',
+    year: 2026,
+    month: 11,
+    category: 'rnd',
+    status: 'wip',
+    platforms: 'WEB',
+    tech: ['WebGPU', 'Three.js', 'TypeScript'],
+    image: null,
+    links: {},
+  },
+  {
+    id: 'beglobal',
+    year: 2026,
+    month: 12,
+    category: 'corporate',
+    status: 'live',
+    platforms: 'WEB',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    image: '/shots/beglobal.webp',
+    thumbnail: '/shots/beglobal-sm.webp',
+    links: { live: 'https://beglobalpackaging.com' },
+  },
+  {
+    id: 'koncolos',
+    featured: 0,
+    year: 2026,
+    month: 12,
+    category: 'game',
+    status: 'wip',
+    platforms: 'PC',
+    tech: ['Godot 4.7.2', 'GDScript', 'GodotSteam', 'ENet'],
+    image: '/koncolos/cover-sm.webp',
+    links: { study: '/case/koncolos' },
+  },
 ];
 
 /* --- Seçiciler ----------------------------------------------------- */
 
 export const featuredProjects = () =>
-  PROJECTS.filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
+  PROJECTS.filter((p) => p.featured != null).sort((a, b) => a.featured - b.featured);
 
 export const stats = () => ({
   projects: PROJECTS.length,
@@ -349,8 +391,8 @@ export const withImage = () => PROJECTS.filter((p) => p.image);
 const monthOf = (p) => p.month ?? 6;
 
 export const chronological = () =>
-  PROJECTS.filter((p) => p.year).sort(
-    (a, b) => b.year - a.year || monthOf(b) - monthOf(a)
+  [...PROJECTS].sort(
+    (a, b) => (b.year || 0) - (a.year || 0) || monthOf(b) - monthOf(a) || (a.featured ?? Infinity) - (b.featured ?? Infinity)
   );
 
 export function groupByYear(items = chronological()) {
