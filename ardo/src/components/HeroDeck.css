@@ -43,7 +43,7 @@
   transition: transform .5s var(--ease);
 }
 .deck-ardio { --width: 56%; --tilt:-7deg; --depth:10px; left: 0; top: 12%; }
-.deck-beglobal { --width: 50%; --tilt:6deg; --depth:17px; right: 0; top: 4%; }
+.deck-legendOfRey { --width: 50%; --tilt:6deg; --depth:17px; right: 0; top: 4%; }
 .deck-torpidodan { --width: 57%; --tilt:-5deg; --depth:22px; left: 1%; top: 53%; }
 .deck-koncolos { --width: 55%; --tilt:5deg; --depth:28px; right: 0; top: 43%; }
 .deck-intro, .deck-card { width: 100%; height: 100%; }
@@ -158,7 +158,7 @@ body:has(.preview[open]) { overflow: hidden; }
   .deck-open { font-size: 0; padding: 4px; line-height: 1; }
   .deck-open span { font-size: .76rem; margin: 0; }
   .deck-ardio .deck-open, .deck-torpidodan .deck-open { bottom: 4%; }
-  .deck-koncolos .deck-open, .deck-beglobal .deck-open { left: auto; right: 4%; }
+  .deck-koncolos .deck-open, .deck-legendOfRey .deck-open { left: auto; right: 4%; }
 }
 
 @media (min-width: 601px) and (max-width: 900px) {

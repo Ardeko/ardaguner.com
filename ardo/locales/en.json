@@ -243,6 +243,10 @@
       "title": "Be Global Packaging",
       "desc": "A packaging catalogue in seven languages. Visitors can choose materials and formats for their product and request a quote."
     },
+    "baranmakine": {
+      "title": "Baran Makine",
+      "desc": "A Turkish and English corporate site for a workshop that has made jewellery machines and hand tools since 1979. It has a WebGL intro scene, a catalogue of 12 machines and a quote form."
+    },
     "mobileKit": {
       "title": "Ardeko Mobile Kit",
       "desc": "I moved the recurring iOS and Android build steps for my mobile games into shared GitHub Actions templates."
@@ -422,5 +426,83 @@
     "select": "select",
     "close": "close",
     "copied": "Copied ✓"
+  },
+  "codelab": {
+    "eyebrow": "Playground",
+    "titleLead": "Code",
+    "titleAccent": "Lab",
+    "lede": "A live JavaScript playground that runs in your browser. Pick an example or write your own; the console and canvas preview update instantly.",
+    "start": "Start coding",
+    "shortcut": "to run",
+    "facts": [
+      "No setup",
+      "Isolated sandbox",
+      "Canvas preview"
+    ],
+    "presetsTitle": "Start with an",
+    "presetsAccent": "example",
+    "presetsLede": "Pick a card and its code loads into the editor and runs on its own. Then change it however you like.",
+    "presets": {
+      "hello": {
+        "title": "Hello console",
+        "desc": "Log levels, object trees and warnings."
+      },
+      "fibonacci": {
+        "title": "Fibonacci & φ",
+        "desc": "Memoised recursion and console.table."
+      },
+      "sort": {
+        "title": "Sorting animation",
+        "desc": "Insertion sort on a canvas, step by step."
+      },
+      "particles": {
+        "title": "Particle vortex",
+        "desc": "900 particles in a loop that follows your cursor."
+      },
+      "async": {
+        "title": "Async timeline",
+        "desc": "Compare sequential and parallel promises."
+      }
+    },
+    "tagConsole": "Console",
+    "tagPreview": "Canvas",
+    "tryIt": "Try it",
+    "loaded": "In editor",
+    "workspace": "Code editor and output",
+    "modified": "Modified",
+    "run": "Run",
+    "stop": "Stop",
+    "reset": "Reset to example",
+    "copy": "Copy code",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy — the browser refused.",
+    "clear": "Clear console",
+    "output": "Output",
+    "console": "Console",
+    "preview": "Preview",
+    "previewTitle": "Code preview",
+    "previewEmpty": "This code doesn't draw on the canvas. Ready to use:",
+    "resize": "Resize the split between editor and output",
+    "status": {
+      "idle": "Ready",
+      "running": "Running",
+      "done": "Done · {t}",
+      "error": "Error",
+      "live": "Live",
+      "stopped": "Stopped"
+    },
+    "ranAt": "Run started",
+    "doneIn": "Finished in {t}",
+    "stopped": "Stopped",
+    "line": "line",
+    "more": "more",
+    "emptyTitle": "Console is empty",
+    "emptyHint": "Run the code; console.log output shows up here.",
+    "loadingEditor": "Loading editor…",
+    "cursor": "Ln {l}, Col {c}",
+    "lines": "{n} lines",
+    "sandbox": "Isolated sandbox",
+    "toastReplaced": "Example loaded · Ctrl+Z brings your code back",
+    "toastReset": "Code reset to the example · Ctrl+Z to undo"
   }
 }

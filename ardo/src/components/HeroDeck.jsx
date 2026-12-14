@@ -5,7 +5,7 @@ import { lenisRef } from "../motion/lenis";
 import ProjectLinks from "./ProjectLinks";
 import "./HeroDeck.css";
 
-const previews = ["ardio", "beglobal", "torpidodan", "koncolos"].map(id =>
+const previews = ["ardio", "legendOfRey", "torpidodan", "koncolos"].map(id =>
   PROJECTS.find(project => project.id === id)
 );
 

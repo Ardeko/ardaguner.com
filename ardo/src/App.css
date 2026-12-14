@@ -3313,3 +3313,36 @@
   .project-link { min-height: 42px; }
   .about-portrait { max-width: min(100%, 310px); }
 }
+
+/* --- Code Lab bekleme ekranı (tembel parça gelene kadar) ------------ */
+
+.lab-loading {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 70svh;
+  font-size: 0.85rem;
+  color: var(--faint);
+}
+
+.lab-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--stroke-strong);
+  border-top-color: var(--text);
+  animation: lab-spin 0.8s linear infinite;
+}
+
+@keyframes lab-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-spinner {
+    animation-duration: 2.4s;
+  }
+}

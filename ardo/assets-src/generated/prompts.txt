@@ -84,3 +84,105 @@ Style: premium, minimal, Apple iOS 26 Liquid Glass icon aesthetic, crisp clean e
 Composition: the tile fills about 90% of a square 1:1 canvas and is perfectly centered; everything outside the tile is transparent.
 
 Avoid: any other text, words, extra letters, numbers, logos, watermarks, cast shadows outside the tile, busy textures, rainbow or neon colors.
+
+
+=== Web arşivi vitrin görselleri (showcase-*.jpg) ===
+Üretim: Antigravity CLI (agy), model gemini-4-neon-low, 2026-12-14.
+Girdi: style.png = public/shots/dny.webp, site.png = sitenin 1600x1000 ekran görüntüsü.
+
+--- showcase-ardekostudios.jpg ---
+Use your built-in image generation tool to create exactly ONE image and save it in the current working directory as out.png. Do not write any other files.
+
+First look at the attached-in-folder images style.png (a finished portfolio showcase slide for another website) and on site.png (a real screenshot of the website to showcase). Then generate a NEW 16:9 landscape showcase slide (1600x900) in the SAME visual language as style.png: clean off-white/very light background with soft shadows, big bold sans-serif Turkish headline on the left, a short paragraph, a row of four small line icons with two-line labels, a row of pill-shaped chips, a small dark pill with the year at the bottom right, and on the right a large slightly rotated flat monitor/display mockup in perspective showing the website.
+
+The monitor screen must show the website from site.png faithfully (same layout, colours, logo, artwork, text; do not invent a different design). It is a dark purple game-studio site: left sidebar with the ARDEKO STUDIOS logo, giant white and violet "ARDEKO STUDIOS" title over a moonlit night-forest key art.
+
+Left column content, all in Turkish, exactly this text:
+- Top-left: the Ardeko Studios logo (stacked pixel letters "AR DE KO" with "STUDIOS" below, white on a dark rounded square)
+- Headline (dark navy, with the last words in violet #7c5cff): "Oyunlarını ve uygulamalarını" / "tek sahnede" / "sergileyen stüdyo."
+- Small caps label with a short line: "STÜDYO WEB SİTESİ"
+- Paragraph: "Ardeko Studios için stüdyo sitesini tasarlayıp geliştirdim. Oyunlar, uygulamalar ve Koncolos tanıtımı tek bir sinematik deneyimde buluşuyor."
+- Four icons with labels: "RESPONSIVE TASARIM", "MODERN UI/UX", "SİNEMATİK ANİMASYON", "WEB GELİŞTİRME"
+- Chips: "WEB TASARIMI" (filled violet, white text), "UI/UX", "FRONTEND" (light grey)
+- Bottom-right dark pill: "2026"
+
+Spell every Turkish character correctly (İ, ı, ş, ğ, ü, ö, ç). No watermarks, no extra text, no browser chrome around the screen.
+
+--- showcase-ardaguner.jpg ---
+Use your built-in image generation tool to create exactly ONE image and save it in the current working directory as out.png. Do not write any other files.
+
+First look at the attached-in-folder images style.png (a finished portfolio showcase slide for another website) and on site.png (a real screenshot of the website to showcase). Then generate a NEW 16:9 landscape showcase slide (1600x900) in the SAME visual language as style.png: clean off-white/very light background with soft shadows, big bold sans-serif Turkish headline on the left, a short paragraph, a row of four small line icons with two-line labels, a row of pill-shaped chips, a small dark pill with the year at the bottom right, and on the right a large slightly rotated flat monitor/display mockup in perspective showing the website.
+
+The monitor screen must show the website from site.png faithfully (same layout, colours, typography, card deck on the right; do not invent a different design). It is a dark, elegant personal portfolio: top pill nav bar, huge italic serif "Arda Güner" title, and a fan of tilted project cards (ardio, Legend of Rey, Torpidodan, Koncolos).
+
+Left column content, all in Turkish, exactly this text:
+- Top-left: a round monogram badge with italic "AG" letters in silver on dark, next to the words "Arda Güner" in bold dark text
+- Headline (dark navy, last words in a silver-to-indigo accent #4f46e5): "Projelerimi" / "tek yerde" / "sergileyen portfolyo."
+- Small caps label with a short line: "KİŞİSEL PORTFOLYO"
+- Paragraph: "Kendi portfolyo sitemi tasarlayıp geliştirdim. Oyunlar, web siteleri ve uygulamalar; arşiv, komut paleti ve çift dil desteğiyle tek bir akıcı deneyimde."
+- Four icons with labels: "RESPONSIVE TASARIM", "MODERN UI/UX", "TR / EN DİL DESTEĞİ", "WEB GELİŞTİRME"
+- Chips: "WEB TASARIMI" (filled indigo, white text), "UI/UX", "FRONTEND" (light grey)
+- Bottom-right dark pill: "2024"
+
+Spell every Turkish character correctly (İ, ı, ş, ğ, ü, ö, ç). No watermarks, no extra text, no browser chrome around the screen.
+
+--- showcase-beglobal.jpg ---
+Use your built-in image generation tool to create exactly ONE image and save it in the current working directory as out.png. Do not write any other files.
+
+First look at the attached-in-folder images style.png (a finished portfolio showcase slide for another website) and on site.png (a real screenshot of the website to showcase). Then generate a NEW 16:9 landscape showcase slide (1600x900) in the SAME visual language as style.png: clean off-white/very light background with soft shadows, big bold sans-serif Turkish headline on the left, a short paragraph, a row of four small line icons with two-line labels, a row of pill-shaped chips, a small dark pill with the year at the bottom right, and on the right a large slightly rotated flat monitor/display mockup in perspective showing the website.
+
+The monitor screen must show the website from site.png faithfully (same layout, colours, logo, product photos, text; do not invent a different design). It is a bright, warm packaging catalogue site with the headline "Rafta fark edilen ambalajlar." and colourful packaged products on the right.
+
+Left column content, all in Turkish, exactly this text:
+- Top-left: the "Be Global Packaging" wordmark, reproduced as it appears in site.png (if unreadable, set "Be Global" in bold with "PACKAGING" small beneath, orange accent)
+- Headline (dark navy, last words in warm orange #f26a21): "Yedi dilde" / "ambalaj kataloğu," / "teklife bir adım."
+- Small caps label with a short line: "AMBALAJ KATALOĞU"
+- Paragraph: "Be Global Packaging için çok dilli kurumsal katalog sitesi tasarlayıp geliştirdim. Ziyaretçiler ürünlerine göre malzeme ve ambalaj biçimini seçip teklif isteyebiliyor."
+- Four icons with labels: "RESPONSIVE TASARIM", "7 DİL DESTEĞİ", "TEKLİF AKIŞI", "WEB GELİŞTİRME"
+- Chips: "WEB TASARIMI" (filled orange, white text), "UI/UX", "FRONTEND" (light grey)
+- Bottom-right dark pill: "2026"
+
+Spell every Turkish character correctly (İ, ı, ş, ğ, ü, ö, ç). No watermarks, no extra text, no browser chrome around the screen.
+
+--- showcase-baranmakine.jpg ---
+Use your built-in image generation tool to create exactly ONE image and save it in the current working directory as out.png. Do not write any other files.
+
+First look at the attached-in-folder images style.png (a finished portfolio showcase slide for another website) and on site.png (a real screenshot of the website to showcase). Then generate a NEW 16:9 landscape showcase slide (1600x900) in the SAME visual language as style.png: clean off-white/very light background with soft shadows, big bold sans-serif Turkish headline on the left, a short paragraph, a row of four small line icons with two-line labels, a row of pill-shaped chips, a small dark pill with the year at the bottom right, and on the right a large slightly rotated flat monitor/display mockup in perspective showing the website.
+
+The monitor screen must show the website from site.png faithfully (same layout, colours, logo, 3D metal roller, text; do not invent a different design). It is a premium black-and-gold industrial site: floating pill nav bar with the BM monogram logo, headline "Altına biçim veren hassasiyet.", a brushed-steel cylinder with a gold band.
+
+Left column content, all in Turkish, exactly this text:
+- Top-left: the Baran Makine logo as shown in site.png (golden "BM" monogram with "BARAN" and "MAKİNE" wordmark) on a small dark rounded rectangle so it stays legible on the light background
+- Headline (dark navy, last words in gold #b8892e): "Kuyumcu atölyeleri" / "için hassas makineleri" / "vitrine taşıdım."
+- Small caps label with a short line: "KURUMSAL WEB SİTESİ"
+- Paragraph: "Baran Makine için Türkçe ve İngilizce kurumsal site tasarlayıp geliştirdim. WebGL giriş sahnesi, 12 makinelik ürün kataloğu ve teklif formu içeriyor."
+- Four icons with labels: "RESPONSIVE TASARIM", "3D GİRİŞ SAHNESİ", "TR / EN DİL DESTEĞİ", "WEB GELİŞTİRME"
+- Chips: "WEB TASARIMI" (filled gold, dark text), "UI/UX", "FRONTEND" (light grey)
+- Bottom-right dark pill: "2026"
+
+Spell every Turkish character correctly (İ, ı, ş, ğ, ü, ö, ç). No watermarks, no extra text, no browser chrome around the screen.
+
+
+=== Code Lab görselleri (codelab-*.jpg/png) ===
+Üretim: Antigravity CLI (agy), gemini-4-neon-low, 2026-12-14. Ortak stil cümlesi her istemin sonuna eklendi.
+particles ve async: Neon görsel kotası dolunca codelab-art.html ile canvas üzerinde çizildi (Chrome headless, 1344x756).
+
+ORTAK STİL: Style: premium minimal 3D render, cinematic product lighting. Materials: matte black, smoked/frosted glass, brushed graphite. Lighting: soft silver rim light with a subtle pale steel-blue (#89aacc) glow, no other colours, no neon rainbow. Background: pure deep black (#060607) that fades to black at all four edges so the image blends seamlessly into a black web page. Generous negative space. Absolutely no text, letters, numbers, logos, UI or watermarks. 16:9 landscape.
+
+--- hero ---
+A floating translucent glass monolith/prism, slightly rotated, with thin luminous lines of code-like light (abstract strokes, not readable characters) refracting through it; tiny glowing particles drift around it; a faint reflective floor below. The object sits right of centre, leaving the left 45% of the frame empty dark space for a headline.
+
+--- hello ---
+A single small frosted-glass speech bubble floating above a black surface, a soft pulse of light radiating from it in concentric thin rings. Centred, small in frame.
+
+--- fibonacci ---
+A golden-ratio spiral built from nested frosted-glass square tiles of decreasing size, seen at a three-quarter angle, light tracing the spiral curve. Centred.
+
+--- sort ---
+A row of twelve slim frosted-glass vertical bars of different heights on a black reflective floor, arranged mostly ascending, with a soft light sweeping across them. Centred.
+
+--- particles ---
+A swirling field of thousands of tiny luminous silver and pale steel-blue particles forming a gentle vortex, depth of field, centred.
+
+--- async ---
+Three thin concentric glass rings orbiting a small glowing core at different tilts, each ring with one bright bead of light travelling along it, like parallel timelines. Centred.

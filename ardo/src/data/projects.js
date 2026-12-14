@@ -362,6 +362,17 @@ export const PROJECTS = [
     links: { live: 'https://beglobalpackaging.com' },
   },
   {
+    id: 'baranmakine',
+    year: 2026,
+    month: 12,
+    category: 'corporate',
+    status: 'wip',
+    platforms: 'WEB',
+    tech: ['Next.js 16', 'TypeScript', 'Tailwind v4', 'Three.js'],
+    image: '/shots/baranmakine.webp',
+    links: { live: 'https://kuyumcuelaletleri.com' },
+  },
+  {
     id: 'koncolos',
     featured: 0,
     year: 2026,

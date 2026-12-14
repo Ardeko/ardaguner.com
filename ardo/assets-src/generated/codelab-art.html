@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#060607;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1344" height="756"></canvas>
+<script>
+const c = document.getElementById("c"), x = c.getContext("2d");
+const W = c.width, H = c.height, cx = W / 2, cy = H / 2;
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+// zemin: merkezde çok kısık buz mavisi ışık, kenarlar siyah
+const bg = x.createRadialGradient(cx, cy, 0, cx, cy, W * 0.6);
+bg.addColorStop(0, "rgba(137,170,204,0.10)");
+bg.addColorStop(0.5, "rgba(137,170,204,0.03)");
+bg.addColorStop(1, "rgba(0,0,0,0)");
+x.fillStyle = bg; x.fillRect(0, 0, W, H);
+
+function glow(px, py, r, col, a) {
+  const g = x.createRadialGradient(px, py, 0, px, py, r);
+  g.addColorStop(0, col.replace("A", a)); g.addColorStop(1, col.replace("A", 0));
+  x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
+}
+
+if (location.hash === "#particles") {
+  x.globalCompositeOperation = "lighter";
+  // spiral kollar + rastgele toz, derinlik: uzak olanlar küçük ve bulanık
+  for (let i = 0; i < 16000; i++) {
+    const arm = i % 3;
+    const t = Math.pow(rnd(), 0.75);
+    const r = 18 + t * 420;
+    const a = arm * (Math.PI * 2 / 3) + t * 5.2 + (rnd() - 0.5) * (0.5 + t * 0.9);
+    const px = cx + Math.cos(a) * r * 1.15;
+    const py = cy + Math.sin(a) * r * 0.52;
+    const near = 1 - t;
+    const s = 0.4 + rnd() * 1.4 * (0.4 + near);
+    const al = (0.18 + near * 0.7) * (0.4 + rnd() * 0.6);
+    const white = rnd() < 0.25 + near * 0.6;
+    x.fillStyle = white ? `rgba(245,248,252,${al})` : `rgba(137,170,204,${al})`;
+    x.beginPath(); x.arc(px, py, s, 0, 7); x.fill();
+  }
+  // büyük, bulanık ön plan parçacıkları (alan derinliği)
+  for (let i = 0; i < 40; i++) {
+    const a = rnd() * 7, r = 120 + rnd() * 520;
+    glow(cx + Math.cos(a) * r * 1.2, cy + Math.sin(a) * r * 0.6, 4 + rnd() * 9, "rgba(185,203,224,A)", 0.18);
+  }
+  glow(cx, cy, 160, "rgba(220,232,245,A)", 0.35);
+  glow(cx, cy, 40, "rgba(255,255,255,A)", 0.9);
+} else {
+  // async: eğik üç halka, her birinde bir ışık boncuğu ve kuyruğu
+  const rings = [
+    { rx: 430, ry: 120, rot: -0.18, bead: 0.6, w: 1.6 },
+    { rx: 330, ry: 175, rot: 0.42, bead: 2.4, w: 1.4 },
+    { rx: 230, ry: 210, rot: -0.85, bead: 4.3, w: 1.2 },
+  ];
+  // zemin yansıması
+  glow(cx, cy + 250, 380, "rgba(137,170,204,A)", 0.06);
+  x.globalCompositeOperation = "lighter";
+  for (const g of rings) {
+    x.save(); x.translate(cx, cy); x.rotate(g.rot);
+    // cam halka: geniş soluk + ince parlak çizgi
+    for (const [lw, a] of [[14, 0.03], [6, 0.06], [g.w, 0.55]]) {
+      x.strokeStyle = `rgba(200,215,232,${a})`; x.lineWidth = lw;
+      x.beginPath(); x.ellipse(0, 0, g.rx, g.ry, 0, 0, Math.PI * 2); x.stroke();
+    }
+    // kuyruk
+    for (let k = 0; k < 90; k++) {
+      const t = g.bead - k * 0.012;
+      const a = 0.9 * Math.pow(1 - k / 90, 2.2);
+      x.strokeStyle = `rgba(235,243,252,${a})`; x.lineWidth = 2.6 * (1 - k / 110);
+      x.beginPath(); x.ellipse(0, 0, g.rx, g.ry, 0, t - 0.013, t); x.stroke();
+    }
+    const bx = Math.cos(g.bead) * g.rx, by = Math.sin(g.bead) * g.ry;
+    glow(bx, by, 46, "rgba(137,170,204,A)", 0.45);
+    glow(bx, by, 9, "rgba(255,255,255,A)", 1);
+    x.restore();
+  }
+  // çekirdek
+  glow(cx, cy, 180, "rgba(137,170,204,A)", 0.22);
+  glow(cx, cy, 60, "rgba(225,236,248,A)", 0.55);
+  glow(cx, cy, 16, "rgba(255,255,255,A)", 1);
+  // toz
+  for (let i = 0; i < 260; i++) {
+    const px = cx + (rnd() - 0.5) * 1100, py = cy + (rnd() - 0.5) * 600;
+    x.fillStyle = `rgba(200,215,232,${rnd() * 0.35})`;
+    x.beginPath(); x.arc(px, py, rnd() * 1.2 + 0.3, 0, 7); x.fill();
+  }
+}
+// kenar karartma (vinyet)
+x.globalCompositeOperation = "source-over";
+const v = x.createRadialGradient(cx, cy, H * 0.35, cx, cy, W * 0.62);
+v.addColorStop(0, "rgba(6,6,7,0)"); v.addColorStop(1, "rgba(6,6,7,1)");
+x.fillStyle = v; x.fillRect(0, 0, W, H);
+</script></body></html>

@@ -243,6 +243,10 @@
       "title": "Be Global Packaging",
       "desc": "Yedi dilde ambalaj kataloğu. Ziyaretçiler ürünlerine göre malzeme ve ambalaj biçimi seçip teklif isteyebiliyor."
     },
+    "baranmakine": {
+      "title": "Baran Makine",
+      "desc": "1979'dan beri kuyumcu makineleri ve el aletleri üreten bir atölyenin Türkçe ve İngilizce kurumsal sitesi. WebGL ile hazırlanan giriş sahnesi, 12 makinelik ürün kataloğu ve teklif formu var."
+    },
     "mobileKit": {
       "title": "Ardeko Mobile Kit",
       "desc": "Mobil oyunlarımda tekrar eden iOS ve Android derleme adımlarını ortak GitHub Actions şablonlarına taşıdım."
@@ -422,5 +426,83 @@
     "select": "seç",
     "close": "kapat",
     "copied": "Kopyalandı ✓"
+  },
+  "codelab": {
+    "eyebrow": "Deney alanı",
+    "titleLead": "Code",
+    "titleAccent": "Lab",
+    "lede": "Tarayıcında çalışan canlı bir JavaScript alanı. Bir örnek seç ya da kendi kodunu yaz; konsol ve canvas önizlemesi anında güncellenir.",
+    "start": "Yazmaya başla",
+    "shortcut": "ile çalıştır",
+    "facts": [
+      "Kurulum yok",
+      "İzole sandbox",
+      "Canvas önizleme"
+    ],
+    "presetsTitle": "Bir örnekle",
+    "presetsAccent": "başla",
+    "presetsLede": "Kartı seçince kod editöre yüklenir ve kendiliğinden çalışır. Sonra istediğin gibi değiştir.",
+    "presets": {
+      "hello": {
+        "title": "Merhaba konsol",
+        "desc": "Log seviyeleri, nesne ağaçları ve uyarılar."
+      },
+      "fibonacci": {
+        "title": "Fibonacci & φ",
+        "desc": "Bellekli özyineleme ve console.table."
+      },
+      "sort": {
+        "title": "Sıralama animasyonu",
+        "desc": "Ekleme sıralaması canvas'ta, adım adım."
+      },
+      "particles": {
+        "title": "Parçacık girdabı",
+        "desc": "900 parçacık, imleci takip eden bir döngü."
+      },
+      "async": {
+        "title": "Async zaman çizelgesi",
+        "desc": "Sıralı ve paralel promise'leri karşılaştır."
+      }
+    },
+    "tagConsole": "Konsol",
+    "tagPreview": "Canvas",
+    "tryIt": "Dene",
+    "loaded": "Editörde",
+    "workspace": "Kod editörü ve çıktı",
+    "modified": "Değiştirildi",
+    "run": "Çalıştır",
+    "stop": "Durdur",
+    "reset": "Örneğe sıfırla",
+    "copy": "Kodu kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı — tarayıcı izin vermedi.",
+    "clear": "Konsolu temizle",
+    "output": "Çıktı",
+    "console": "Konsol",
+    "preview": "Önizleme",
+    "previewTitle": "Kod önizlemesi",
+    "previewEmpty": "Bu kod canvas'a çizmiyor. Çizmek için hazır gelenler:",
+    "resize": "Editör ve çıktı arasındaki bölmeyi boyutlandır",
+    "status": {
+      "idle": "Hazır",
+      "running": "Çalışıyor",
+      "done": "Tamamlandı · {t}",
+      "error": "Hata",
+      "live": "Canlı",
+      "stopped": "Durduruldu"
+    },
+    "ranAt": "Çalıştırıldı",
+    "doneIn": "{t} içinde tamamlandı",
+    "stopped": "Durduruldu",
+    "line": "satır",
+    "more": "daha",
+    "emptyTitle": "Konsol boş",
+    "emptyHint": "Kodu çalıştır; console.log çıktıları burada görünür.",
+    "loadingEditor": "Editör yükleniyor…",
+    "cursor": "Sat {l}, Süt {c}",
+    "lines": "{n} satır",
+    "sandbox": "İzole sandbox",
+    "toastReplaced": "Örnek yüklendi · eski kodun için Ctrl+Z",
+    "toastReset": "Kod örneğin ilk hâline döndü · geri almak için Ctrl+Z"
   }
 }
